@@ -37,3 +37,4 @@ Le design (`docs/superpowers/specs/`) fait autorité. Le plan (`docs/superpowers
 - Interface : un **panneau latéral** Chrome (`side_panel`, ouvert au clic sur l'icône par `background.js`), pas de popup. La largeur est libre : CSS fluide, 260 px minimum.
 - Branche de travail : `feat/absents-popup`. Messages de commit en français, préfixés `feat:` / `test:` / `chore:` / `docs:`.
 - Tenir `CHANGELOG.md` à jour à chaque étape.
+- Les idées hors périmètre vont dans `BACKLOG.md` (valeur, effort, risques). Un élément du backlog passe par une discussion de design avant d'être développé.

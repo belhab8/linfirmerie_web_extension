@@ -133,6 +133,7 @@ docs/superpowers/        design (specs/) et plan d'implémentation (plans/)
 - Design : `docs/superpowers/specs/2026-12-27-absents-nba-popup-design.md`
 - Plan : `docs/superpowers/plans/2026-12-27-absents-nba-popup.md`
 - Historique : `CHANGELOG.md`
+- Idées et travaux à venir : `BACKLOG.md`
 - Règles pour les agents IA et les contributeurs : `AGENTS.md`
 - Direction artistique : `docs/direction_artistique_ardoise.md`
 
