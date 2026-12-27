@@ -23,6 +23,7 @@ Extension Chrome pour la communauté NBA francophone : elle liste les matchs de 
 - **Synchro nba.com**, dans les deux sens :
   - quand on change de jour avec ◀ ▶ ou le calendrier, l'onglet `nba.com/games` ouvert dans la fenêtre (l'actif en priorité) passe à la même date. Aucun onglet n'est ouvert si aucun n'existe ;
   - à l'ouverture du panneau, et quand on change de date sur nba.com/games dans l'onglet actif, le panneau suit cette date.
+- **Rafraîchissement** toutes les heures, et quand on revient sur le panneau après plus d'une heure : un panneau resté ouvert la nuit affiche le matin les matchs de la nuit. Si tu avais choisi un autre jour, il est conservé ; les cartes dépliées le restent.
 - **Zéro spoiler** : seuls les équipes, l'heure, l'état (« En cours », « À venir », « Reporté ») et les absents sont affichés. Jamais de score, de quart-temps, de leaders ni de bilan.
 
 Tout tourne dans l'extension : pas de serveur, pas de compte. Les sources NBA ne sont pas officielles et peuvent changer sans préavis.
@@ -76,7 +77,7 @@ Affiche la **carte** de chaque match (équipes, heure dans ton fuseau, état, ab
 
 ### Mode démo (sans réseau)
 
-Ouvrir dans un onglet : `chrome-extension://<ID>/panel/panel.html?demo` (l'**ID** se trouve dans `chrome://extensions`).
+Ouvrir dans un onglet : `chrome-extension://<ID>/panel/panel.html?demo` (l'**ID** se trouve dans `chrome://extensions`). Pour tester le rafraîchissement sans attendre une heure : F12 → Console → `rafraichir()`.
 
 Le panneau s'affiche à partir des fixtures, sans aucun appel réseau, sur la journée du 25 déc. 2026 :
 - 1er match : vrai match terminé NYK–SAS ;

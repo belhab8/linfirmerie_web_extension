@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parseSchedule, defaultDayIndex, dayLabel, startTimeLabel, dayIndexFor } from '../src/logic/schedule.js';
+import { parseSchedule, defaultDayIndex, dayLabel, startTimeLabel, dayIndexFor, navBounds, dayAfterRefresh } from '../src/logic/schedule.js';
 
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/schedule.json', import.meta.url)));
 
@@ -22,7 +22,7 @@ function minimalSchedule(overrides) {
   };
 }
 
-const day = (date, startUtc) => ({ date, games: [{ gameId: 'x', status: 1, postponed: false, startUtc, away: null, home: null }] });
+const mkDay = (date, startUtc) => ({ date, games: [{ gameId: 'x', status: 1, postponed: false, startUtc, away: null, home: null }] });
 
 test('parseSchedule: jours triés, matchs mappés', () => {
   const days = parseSchedule(fixture);
@@ -56,7 +56,7 @@ test('parseSchedule: ignore les jours sans match', () => {
 test('defaultDayIndex: calendrier vide => -1', () => assert.equal(defaultDayIndex([], new Date()), -1));
 
 test('defaultDayIndex: dernier jour commencé', () => {
-  const days = [day('2026-12-25', '2026-12-25T17:00:00Z'), day('2026-12-26', '2026-12-27T00:00:00Z'), day('2026-12-27', '2026-12-28T00:00:00Z')];
+  const days = [mkDay('2026-12-25', '2026-12-25T17:00:00Z'), mkDay('2026-12-26', '2026-12-27T00:00:00Z'), mkDay('2026-12-27', '2026-12-28T00:00:00Z')];
   assert.equal(defaultDayIndex(days, new Date('2026-12-27T07:00:00Z')), 1);
   assert.equal(defaultDayIndex(days, new Date('2026-12-01T00:00:00Z')), 0);
 });
@@ -79,4 +79,27 @@ test('dayIndexFor: jour exact, sinon le prochain jour avec des matchs, sinon -1'
   assert.equal(dayIndexFor(days, '2026-12-01'), 0);
   assert.equal(dayIndexFor(days, '2026-12-29'), -1);
   assert.equal(dayIndexFor([], '2026-12-26'), -1);
+});
+
+const day = (date, startUtc) => ({ date, games: [{ startUtc }] });
+const season = [mkDay('2026-12-25', '2026-12-25T17:00:00Z'), mkDay('2026-12-26', '2026-12-27T00:00:00Z'),
+  mkDay('2026-12-27', '2026-12-28T00:00:00Z'), mkDay('2026-12-28', '2026-12-29T00:00:00Z')];
+
+test('navBounds: jour par défaut et dernier jour atteignable (ce soir)', () => {
+  assert.deepEqual(navBounds(season, new Date('2026-12-27T10:00:00Z')), { start: 1, max: 2 });
+  assert.deepEqual(navBounds([], new Date()), { start: -1, max: -1 });
+});
+
+test('dayAfterRefresh: resté sur le jour par défaut => suit le nouveau jour par défaut (le matin)', () => {
+  // ouvert la veille au soir sur le 26 (jour par défaut), rafraîchi le lendemain matin
+  assert.equal(dayAfterRefresh(season, new Date('2026-12-28T08:00:00Z'), '2026-12-26', true), 2);
+});
+
+test('dayAfterRefresh: jour choisi par l\'utilisateur conservé', () => {
+  assert.equal(dayAfterRefresh(season, new Date('2026-12-28T08:00:00Z'), '2026-12-25', false), 0);
+});
+
+test('dayAfterRefresh: jour choisi disparu ou hors bornes => le plus proche autorisé', () => {
+  assert.equal(dayAfterRefresh(season, new Date('2026-12-27T10:00:00Z'), '2026-12-28', false), 2);
+  assert.equal(dayAfterRefresh([], new Date(), '2026-12-28', false), -1);
 });

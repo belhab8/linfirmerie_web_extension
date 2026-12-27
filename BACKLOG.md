@@ -7,10 +7,12 @@ Légende effort : **S** < ½ journée · **M** ½ à 2 jours · **L** > 2 jours.
 
 ## À trancher en premier (dette et risques)
 
-### B1 — Vérification réelle dans Chrome · S · *bloqué*
-Tester le vrai panneau sur le réseau NBA, la page `dev/sources.html` (cache) et, un soir, un **vrai match en cours** (vérifier qu'un remplaçant pas encore entré n'apparaît pas).
-- **Bloqué** : `cdn.nba.com` renvoie 403 sur l'IP du développeur (Akamai), même avec un VPN.
-- Pistes : navigation privée (cookies Akamai `_abck` / `bm_sz`), téléphone en 4G, attendre.
+### B1 — Vérification réelle dans Chrome · S · *en cours*
+Premiers tests de l'utilisateur concluants dans le vrai Chrome (27/12/2026, après le blocage Akamai). Reste à confirmer :
+- un soir, un **vrai match en cours** (un remplaçant pas encore entré ne doit pas apparaître) ;
+- `?watchFullGame` lance-t-il le replay ; la date `?date=` de nba.com est-elle la date US ;
+- `tabs.onUpdated` voit-il les changements de date faits dans la page nba.com ;
+- le rafraîchissement horaire sur un panneau resté ouvert la nuit.
 
 ### B2 — Robustesse face au blocage Akamai · M
 Si des utilisateurs normaux se font bloquer comme le développeur, l'approche « tout dans l'extension » est fragile.
@@ -18,9 +20,6 @@ Si des utilisateurs normaux se font bloquer comme le développeur, l'approche «
 - Options : limiter encore les appels (cache plus long, pas de rechargement en rafale), réessai espacé, message d'aide dédié au 403. En dernier recours, revenir aux approches B ou C du design (serveur qui précalcule, JSON statique).
 
 ## Fonctionnalités
-
-### F3 — Rafraîchissement automatique du panneau · S
-Le panneau peut rester ouvert des heures sans se mettre à jour (il faut le fermer et le rouvrir). Proposition : recharger quand on revient sur le panneau après plus de 15 min, ou ajouter un bouton ↻.
 
 ### F4 — Autres indicateurs sans spoiler · L
 Repris de `docs/references/daily_dashboard.py` (projet précédent) :
@@ -54,12 +53,13 @@ Pour ceux qui regardent en direct : statuts Out / Doubtful / Questionable / Prob
 - **R3** — Accessibilité : le lien « Regarder le match » et des éléments bloc sont dans `<summary>` (HTML invalide, lien parfois inaccessible aux lecteurs d'écran). Sortir le lien du résumé.
 - **R4** — Carte dépliable sans contenu (à venir sans données, absents indisponibles) ; match à venir avec seulement des masqués : pas de décompte ni de chevron.
 - **R5** — Le cache des boxscores grandit sans limite (~2 Mo par saison, quota 10 Mo) : purger les `box:*` des saisons anciennes ou isoler les échecs d'écriture.
-- **R6** — Panneau laissé ouvert la nuit : la journée par défaut et le calendrier ne se rafraîchissent pas (relancer `init` au retour si > 1 h).
 - **R7** — `aria-live` sur toute la liste : annonce de toutes les cartes à chaque changement de jour ; préférer une petite zone de statut.
 - **R8** — Report tardif d'un match : jusqu'à 6 h de retard (TTL du calendrier).
 - **R9** — Aucun test sur `panel/panel.js` (ordre d'`init`, alignement, bornage, échos) ; pas de test « seule la saison précédente échoue » (aujourd'hui tout ou rien).
 
 ## Fait
+
+- **F3 / R6** — Rafraîchissement toutes les heures, et au retour sur le panneau après plus d'une heure (27/12/2026).
 
 - **Q1** — « // » de l'en-tête en blanc (27/12/2026).
 - **F1** — Lien « Ouvrir le match » (27/12/2026). Reste à vérifier dans Chrome : `?watchFullGame` lance-t-il bien le replay ? Que montre la page avant la vidéo ?
