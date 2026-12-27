@@ -5,6 +5,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 ## [Non publié]
 
 ### Ajouté
+- **Cartes repliables** (`<details>`), pliées par défaut : résumé « X cadres et X rotations manquants » (ou « Aucun absent majeur » / « Absents indisponibles »), le lien vers le match reste accessible plié.
 - **Calendrier** : bouton 📅 à gauche des flèches, sélecteur de date natif borné aux jours disponibles ; une date sans match mène au prochain jour avec des matchs (`dayIndexFor`).
 - **Alignement sur nba.com** : ouvert depuis `nba.com/games?date=…`, le panneau affiche cette date ; il suit aussi les changements de date faits sur nba.com dans l'onglet actif (`dateFromGamesUrl`).
 - Icône TV devant le lien, renommé « Regarder le match ».
@@ -21,7 +22,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 - Documentation : design, plan d'implémentation, `README.md`, `AGENTS.md`, ce changelog.
 
 ### Modifié
-- **Minimum de 10 matchs** pour qu'une moyenne de minutes compte, sur la saison courante comme sur la précédente. En dessous sur les deux saisons : pas de moyenne, donc rotation (avant : repli sur la saison courante dès 1 match).
+- **Minimum de 10 matchs** pour qu'une moyenne de minutes compte, sur la saison courante comme sur la précédente. En dessous sur les deux saisons, ou sans aucune minute : **masqué** (avant : rotation). Si la pondération est indisponible, tout reste en rotation.
 - « // » de l'en-tête en blanc, comme le logo (backlog Q1).
 - **Panneau latéral** à la place de la popup : un clic sur l'icône ouvre le panneau (`side_panel` + `background.js`, Chrome 116 ou plus). Il reste ouvert pendant la navigation, et sa mise en page s'adapte à la largeur choisie. Dossier `popup/` renommé `panel/`, mode démo sur `panel/panel.html?demo`.
 - Absents **groupés par équipe** dans chaque carte (extérieur d'abord), avec les cadres puis la rotation. « Voir tous les absents » est trié par équipe. Le mode démo réattribue les équipes du faux match en cours.

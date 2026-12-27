@@ -38,25 +38,49 @@ function openLink(doc, card) {
   return a;
 }
 
-/** @param {Document} doc  @param {import('../src/logic/card.js').Card} card */
+const plural = (n, word) => `${n} ${word}${n > 1 ? 's' : ''}`;
+
+/** Ligne du résumé replié, ou null s'il n'y a rien à dire (à venir sans données, reporté). */
+function countLine(card) {
+  if (card.state === 'postponed') return null;
+  const played = card.state === 'final' || card.state === 'live';
+  if (!card.absentsAvailable) return played ? 'Absents indisponibles' : null;
+  const c = card.absents.cadre.length;
+  const r = card.absents.rotation.length;
+  if (c + r === 0) return played ? 'Aucun absent majeur' : null;
+  return `${plural(c, 'cadre')} et ${plural(r, 'rotation')} manquant${c + r > 1 ? 's' : ''}`;
+}
+
+/**
+ * Carte repliable (pliée par défaut) : le résumé montre l'affiche, le lien et le décompte ;
+ * le corps, les absents par équipe.
+ * @param {Document} doc  @param {import('../src/logic/card.js').Card} card
+ */
 export function renderCard(doc, card) {
-  const root = el(doc, 'article', `card state-${card.state}`);
+  const root = el(doc, 'details', `card state-${card.state}`);
+  const sum = el(doc, 'summary', 'card-sum');
+  root.append(sum);
 
   const head = el(doc, 'header', 'card-head');
   const matchup = el(doc, 'span', 'matchup');
   matchup.append(el(doc, 'span', 'tri', card.away.tricode), el(doc, 'span', 'at', '@'), el(doc, 'span', 'tri', card.home.tricode));
   const badge = BADGES[card.state];
   head.append(matchup, badge ? el(doc, 'span', `badge badge-${card.state}`, badge) : el(doc, 'span', 'time', card.startTime));
-  root.append(head, el(doc, 'p', 'teams', `${card.away.name} @ ${card.home.name}`));
-  if (card.state !== 'postponed') root.append(openLink(doc, card));
+  sum.append(head, el(doc, 'p', 'teams', `${card.away.name} @ ${card.home.name}`));
+  const count = countLine(card);
+  if (count) {
+    const line = el(doc, 'p', 'count-line');
+    const chev = el(doc, 'span', 'chev', '▸');
+    chev.setAttribute('aria-hidden', 'true');
+    line.append(chev, el(doc, 'span', 'count', count));
+    sum.append(line);
+  }
+  if (card.state !== 'postponed') sum.append(openLink(doc, card));
 
   const { cadre, rotation, masque } = card.absents;
   const played = card.state === 'final' || card.state === 'live';
 
-  if (!card.absentsAvailable) {
-    if (played) root.append(el(doc, 'p', 'notice', 'Absents indisponibles'));
-    return root;
-  }
+  if (!card.absentsAvailable) return root; // le résumé l'indique déjà
 
   const teams = [card.away.tricode, card.home.tricode]; // extérieur d'abord, comme l'affiche
 
@@ -77,9 +101,7 @@ export function renderCard(doc, card) {
       }
       root.append(block);
     }
-  } else if (played) {
-    root.append(el(doc, 'p', 'notice', 'Aucun absent majeur'));
-  }
+  } // sinon le résumé indique déjà « Aucun absent majeur »
 
   if (masque.length > 0) {
     const details = el(doc, 'details', 'more');

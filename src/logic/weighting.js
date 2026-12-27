@@ -36,7 +36,7 @@ export function buildMinutesIndex(currentRows, previousRows) {
   return { current: toMap(currentRows), previous: toMap(previousRows) };
 }
 
-/** Repli : courante (>= 10 matchs) -> précédente (>= 10 matchs) -> null (donc rotation). */
+/** Repli : courante (>= 10 matchs) -> précédente (>= 10 matchs) -> null. */
 export function mpgFor(playerId, index) {
   for (const row of [index.current.get(playerId), index.previous.get(playerId)]) {
     if (row && row.gp >= MIN_GAMES) return row.min / row.gp;
@@ -44,10 +44,15 @@ export function mpgFor(playerId, index) {
   return null;
 }
 
-/** @returns {Tier} */
+/**
+ * Pas de moyenne fiable (< 10 matchs sur les 2 saisons) => masqué.
+ * Index vide (pondération indisponible) => rotation, pour que tous les absents restent affichés.
+ * @returns {Tier}
+ */
 export function tierFor(playerId, index) {
+  if (index.current.size === 0 && index.previous.size === 0) return 'rotation';
   const mpg = mpgFor(playerId, index);
-  if (mpg === null) return 'rotation';
+  if (mpg === null) return 'masque';
   if (mpg > CADRE_ABOVE) return 'cadre';
   if (mpg >= ROTATION_FROM) return 'rotation';
   return 'masque';

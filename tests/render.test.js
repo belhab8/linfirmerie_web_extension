@@ -56,7 +56,8 @@ test('aucun chiffre hors heure et compteur', () => {
   const card = buildCard(game, summarizeBox(finalBox.game), index, 'Europe/Paris');
   const text = renderCard(doc, card).textContent
     .replace(card.startTime, '')
-    .replace(/voir tous les absents \(\d+\)/, '');
+    .replace(/voir tous les absents \(\d+\)/, '')
+    .replace(/\d+ cadres? et \d+ rotations? manquants?/, '');
   assert.doesNotMatch(text, /\d/);
 });
 
@@ -66,13 +67,13 @@ test('masqués repliés dans details/summary', () => {
     { name: 'Y. Deux', team: 'NYK', reason: "Choix de l'entraîneur", detail: null },
   ];
   const el = renderCard(doc, emptyCard({ absents: { cadre: [], rotation: [], masque } }));
-  const [summary] = el.findAll('SUMMARY');
+  const [summary] = el.byClass('more')[0].findAll('SUMMARY');
   assert.equal(summary.textContent, 'voir tous les absents (2)');
-  assert.equal(el.findAll('DETAILS').length, 1);
+  assert.equal(el.byClass('more').length, 1);
 });
 
 test('pas de details sans masqués', () => {
-  assert.equal(renderCard(doc, emptyCard({})).findAll('DETAILS').length, 0);
+  assert.equal(renderCard(doc, emptyCard({})).byClass('more').length, 0);
 });
 
 test('absents indisponibles', () => {
@@ -129,7 +130,7 @@ test('une équipe sans absent majeur l\'indique', () => {
 test('aucun absent majeur des deux côtés: un seul message, pas de blocs', () => {
   const el = renderCard(doc, emptyCard({}));
   assert.equal(el.byClass('team-block').length, 0);
-  assert.equal(el.byClass('notice').length, 1);
+  assert.equal(el.textContent.match(/Aucun absent majeur/g).length, 1);
 });
 
 test('tous les absents: triés par équipe (extérieur d\'abord) avec étiquette', () => {
@@ -152,4 +153,29 @@ test('lien « Regarder le match » vers le replay nba.com, avec icône TV et ave
 
 test('pas de lien pour un match reporté', () => {
   assert.equal(renderCard(doc, emptyCard({ state: 'postponed' })).byClass('open-game').length, 0);
+});
+
+const summaryOf = (el) => el.children.find((c) => c.tagName === 'SUMMARY');
+
+test('carte repliable, pliée par défaut, en-tête et lien dans le résumé', () => {
+  const el = renderCard(doc, emptyCard({}));
+  assert.equal(el.tagName, 'DETAILS');
+  assert.equal(el.attrs.open, undefined);
+  const sum = summaryOf(el);
+  assert.match(sum.textContent, /BOS@NYK/);
+  assert.equal(sum.byClass('open-game').length, 1);
+  assert.equal(sum.byClass('team-block').length, 0);
+});
+
+test('résumé: nombre de cadres et de rotations manquants', () => {
+  const two = emptyCard({ absents: { cadre: [A('N. Star', 'NYK'), A('B. Star', 'BOS')], rotation: [A('B. Role', 'BOS')], masque: [A('X', 'BOS')] } });
+  assert.equal(summaryOf(renderCard(doc, two)).byClass('count')[0].textContent, '2 cadres et 1 rotation manquants');
+  const one = emptyCard({ absents: { cadre: [A('N. Star', 'NYK')], rotation: [], masque: [] } });
+  assert.equal(summaryOf(renderCard(doc, one)).byClass('count')[0].textContent, '1 cadre et 0 rotation manquant');
+});
+
+test('résumé: aucun absent majeur, indisponibles, ou rien pour un match à venir sans données', () => {
+  assert.equal(summaryOf(renderCard(doc, emptyCard({}))).byClass('count')[0].textContent, 'Aucun absent majeur');
+  assert.equal(summaryOf(renderCard(doc, emptyCard({ absentsAvailable: false }))).byClass('count')[0].textContent, 'Absents indisponibles');
+  assert.equal(summaryOf(renderCard(doc, emptyCard({ state: 'upcoming', absentsAvailable: false }))).byClass('count').length, 0);
 });

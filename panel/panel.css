@@ -103,6 +103,14 @@ main { flex: 1; }
   border: 1px solid var(--border-subtle);
   border-radius: 8px;
 }
+.card-sum { list-style: none; cursor: pointer; }
+.card-sum::-webkit-details-marker { display: none; }
+.card-sum:focus-visible { outline: 1px solid var(--border-strong); outline-offset: 4px; border-radius: 4px; }
+.count-line { margin: 4px 0 0; font-size: 12px; font-weight: 500; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
+.chev { display: inline-block; font-size: 11px; color: var(--text-muted); transition: transform 150ms; }
+.card[open] .chev { transform: rotate(90deg); }
+.card-sum:hover .count { color: var(--text-primary); }
+.card[open] > .card-sum { padding-bottom: 6px; margin-bottom: 4px; border-bottom: 1px solid var(--border-subtle); }
 .card-head { display: flex; align-items: baseline; justify-content: space-between; }
 .matchup { font-weight: 600; font-size: 15px; display: flex; gap: 6px; }
 .at { color: var(--text-muted); font-weight: 400; }

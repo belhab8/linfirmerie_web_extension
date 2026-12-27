@@ -41,9 +41,10 @@ test('carte du match terminé réel', () => {
   assert.equal(c.startTime, '18:00'); // 17:00Z le 25 déc. à Paris
   assert.equal(c.absentsAvailable, true);
   assert.deepEqual(c.absents.cadre.map((a) => a.name), ['D. Fox', 'L. Shamet']); // tri MPG décroissant
-  // M. Brown, J. Akins, T. Nickel : < 10 matchs sur 2 saisons => pas de MPG => rotation, en fin de liste (ordre du boxscore)
-  assert.deepEqual(c.absents.rotation.map((a) => a.name), ['K. Johnson', 'M. McBride', 'M. Brown', 'J. Quaintance', 'J. Akins', 'T. Nickel']);
-  assert.equal(c.absents.masque.length, 7);
+  // M. Brown, J. Quaintance, J. Akins, T. Nickel : < 10 matchs sur 2 saisons => masqués
+  assert.deepEqual(c.absents.rotation.map((a) => a.name), ['K. Johnson', 'M. McBride']);
+  assert.equal(c.absents.masque.length, 11);
+  assert.ok(['M. Brown', 'J. Quaintance', 'J. Akins', 'T. Nickel'].every((n) => c.absents.masque.some((a) => a.name === n)));
 });
 
 test('état pris du boxscore plutôt que du calendrier', () => {
@@ -77,6 +78,7 @@ test('répartition par palier et tri par minutes', () => {
   ], []);
   const c = buildCard(game, box, i, 'UTC');
   assert.deepEqual(c.absents.cadre, [{ name: 'A. Star', team: 'BOS', reason: 'Blessure', detail: 'Left Knee; Sprain' }]);
-  assert.deepEqual(c.absents.rotation.map((a) => a.name), ['C. Role', 'D. Rookie']); // MPG inconnu en dernier
+  assert.deepEqual(c.absents.rotation.map((a) => a.name), ['C. Role']);
+  assert.deepEqual(c.absents.masque.map((a) => a.name), ['B. Bench', 'D. Rookie']); // sans MPG => masqué, en dernier
   assert.equal(c.absents.masque[0].reason, "Choix de l'entraîneur");
 });

@@ -54,10 +54,10 @@ test('début de saison: stats courantes vides => précédente', () => {
   assert.equal(tierFor(6, idx([], [{ playerId: 6, gp: 70, min: 2100 }])), 'cadre');
 });
 
-test('< 10 matchs sur les 2 saisons => pas de MPG, donc rotation', () => {
-  const i = idx([{ playerId: 7, gp: 5, min: 20 }], [{ playerId: 7, gp: 9, min: 300 }]);
+test('< 10 matchs sur les 2 saisons => pas de MPG, donc masqué', () => {
+  const i = idx([{ playerId: 7, gp: 5, min: 200 }], [{ playerId: 7, gp: 9, min: 300 }]);
   assert.equal(mpgFor(7, i), null);
-  assert.equal(tierFor(7, i), 'rotation');
+  assert.equal(tierFor(7, i), 'masque');
 });
 
 test('saison précédente prise seulement avec >= 10 matchs', () => {
@@ -66,8 +66,12 @@ test('saison précédente prise seulement avec >= 10 matchs', () => {
   assert.equal(tierFor(10, i), 'masque');
 });
 
-test('aucune minute sur 2 saisons => rotation', () => {
-  const i = idx([]);
+test('aucune minute sur 2 saisons => masqué', () => {
+  const i = idx([{ playerId: 1, gp: 40, min: 1200 }]);
   assert.equal(mpgFor(8, i), null);
-  assert.equal(tierFor(8, i), 'rotation');
+  assert.equal(tierFor(8, i), 'masque');
+});
+
+test('pondération indisponible (index vide) => tout le monde en rotation, donc affiché', () => {
+  assert.equal(tierFor(8, idx([], [])), 'rotation');
 });
