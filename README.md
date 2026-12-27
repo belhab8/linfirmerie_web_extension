@@ -91,7 +91,7 @@ Dans la console du panneau, `rafraichir()` déclenche le rafraîchissement horai
 
 ### Si nba.com renvoie 403 (« Access Denied »)
 
-Akamai, le service qui protège `cdn.nba.com`, peut bloquer temporairement une adresse IP qui a envoyé des requêtes ressemblant à un robot. Le panneau l'indique et réessaie tout seul toutes les 15 minutes. Pour le vérifier, ouvrir `https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json` dans un onglet : si la page affiche « Access Denied », c'est l'IP qui est bloquée, pas le code. Le blocage dure de quelques minutes à quelques heures. En attendant, utiliser le mode démo. **Ne jamais faire de `curl` ni de requêtes scriptées vers la NBA** : c'est ce qui déclenche le blocage.
+Akamai, le service qui protège `cdn.nba.com`, peut bloquer temporairement une adresse IP qui a envoyé des requêtes ressemblant à un robot. Le panneau l'indique (au-dessus des cartes si seules les feuilles de match sont bloquées) et réessaie tout seul au bout de 15 minutes. Pour limiter ce risque, l'extension n'envoie jamais plus de 3 requêtes à la fois, ne charge un jour qu'une fois la navigation arrêtée, ne demande pas la feuille d'un match pas encore commencé et ne redemande pas une feuille en échec avant 10 minutes. Pour le vérifier, ouvrir `https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json` dans un onglet : si la page affiche « Access Denied », c'est l'IP qui est bloquée, pas le code. Le blocage dure de quelques minutes à quelques heures. En attendant, utiliser le mode démo. **Ne jamais faire de `curl` ni de requêtes scriptées vers la NBA** : c'est ce qui déclenche le blocage.
 
 ### Données de test (`tests/fixtures/`)
 

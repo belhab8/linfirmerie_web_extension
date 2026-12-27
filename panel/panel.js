@@ -2,12 +2,13 @@
 // Normal : réseau NBA + chrome.storage.local. Démo (?demo) : fixtures locales.
 
 import { fetchJson, getSchedule, getBoxInfo, getMinutesIndex } from '../src/data/sources.js';
-import { dayIndexFor, dayLabel, navBounds, dayAfterRefresh } from '../src/logic/schedule.js';
+import { dayIndexFor, dayLabel, navBounds, dayAfterRefresh, needsBoxscore } from '../src/logic/schedule.js';
 import { buildCard } from '../src/logic/card.js';
 import { renderCard } from './render.js';
 import { loadDemoDeps } from './demo.js';
 import { gamesDayUrl, pickGamesTab, dateFromGamesUrl, takeEcho, ISSUES_URL } from '../src/logic/links.js';
-import { loadErrorInfo } from '../src/logic/errors.js';
+import { loadErrorInfo, boxErrorsNote, BLOCKED_RETRY_MS } from '../src/logic/errors.js';
+import { mapSettled } from '../src/logic/limit.js';
 
 const $ = (id) => document.getElementById(id);
 const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -21,6 +22,10 @@ let maxIndex = -1;
 let startIndex = -1; // jour par défaut au dernier chargement
 let loadedAt = 0;
 let retryTimer = null;
+let blockedNote = null; // note de blocage nba.com (403 sur des feuilles de match), sinon null
+let boxRetryTimer = null;
+const MAX_PARALLEL = 3; // pas de rafale : l'anti-robots de nba.com surveille le rythme
+const NAV_SETTLE_MS = 400; // navigation rapide (◀ ◀ ◀) : seul le jour d'arrivée est chargé
 const REFRESH_MS = 60 * 60 * 1000; // rafraîchissement automatique toutes les heures
 let renderToken = 0;
 const pendingSync = new Set(); // URLs posées par syncNbaTab : leur écho onUpdated est ignoré une fois
@@ -77,8 +82,11 @@ async function activeTabDate() {
   }
 }
 
-/** `quiet` : rafraîchissement, sans « Chargement… » et en gardant les cartes dépliées. */
-async function showDay(i, { quiet = false } = {}) {
+/**
+ * `quiet` : rafraîchissement, sans « Chargement… » et en gardant les cartes dépliées.
+ * `settle` : navigation, on attend que l'utilisateur s'arrête sur un jour avant de charger.
+ */
+async function showDay(i, { quiet = false, settle = false } = {}) {
   const sameDay = i === current;
   current = i;
   updateNav();
@@ -87,9 +95,20 @@ async function showDay(i, { quiet = false } = {}) {
     ? new Set([...$('list').querySelectorAll('details.card[open]')].map((d) => d.dataset.gameId))
     : new Set();
   if (!quiet) message('Chargement…');
+  if (settle) {
+    await new Promise((r) => setTimeout(r, NAV_SETTLE_MS));
+    if (token !== renderToken) return; // l'utilisateur a continué à naviguer
+  }
+  if (!isDemo) deps.now = new Date();
   const games = days[i].games;
-  const infos = await Promise.allSettled(games.map((g) => getBoxInfo(deps, g.gameId)));
+  // Matchs pas commencés : pas de requête (la feuille n'existe pas encore).
+  const infos = await mapSettled(games, MAX_PARALLEL,
+    async (g) => (needsBoxscore(g, deps.now) ? getBoxInfo(deps, g.gameId) : null));
   if (token !== renderToken) return; // un autre jour a été demandé entre-temps
+  blockedNote = boxErrorsNote(infos.filter((r) => r.status === 'rejected').map((r) => r.reason));
+  showNotes();
+  clearTimeout(boxRetryTimer);
+  if (blockedNote) boxRetryTimer = setTimeout(() => current === i && showDay(i, { quiet: true }), BLOCKED_RETRY_MS);
   const cards = games.map((g, k) =>
     renderCard(document, buildCard(g, infos[k].status === 'fulfilled' ? infos[k].value : null, minutes.index, timeZone)));
   for (const c of cards) if (openIds.has(c.dataset.gameId)) c.open = true;
@@ -100,6 +119,7 @@ function showNotes() {
   $('notes').replaceChildren();
   if (isDemo) note('Mode démo : données enregistrées (25–28 déc. 2026). Le 2e match simule un match en cours.');
   if (!minutes.ok) note('Pondération indisponible — tous les absents sont affichés.');
+  if (blockedNote) note(blockedNote);
 }
 
 async function init() {
@@ -168,9 +188,12 @@ async function syncNbaTab(date) {
   }
 }
 
+let syncTimer = null;
 function goTo(i) {
-  showDay(i);
-  syncNbaTab(days[i].date);
+  showDay(i, { settle: true });
+  // Même attente pour l'onglet nba.com : pas de rechargement de page à chaque clic.
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => syncNbaTab(days[i].date), NAV_SETTLE_MS);
 }
 
 $('issues').href = ISSUES_URL;
@@ -203,7 +226,7 @@ if (!isDemo) {
     const date = dateFromGamesUrl(info.url);
     if (!date) return;
     const i = indexForDate(date);
-    if (i !== current) showDay(i);
+    if (i !== current) showDay(i, { settle: true });
   });
 }
 

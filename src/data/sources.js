@@ -10,6 +10,7 @@ import { summarizeBox } from '../logic/absents.js';
 const HOUR = 3600 * 1000;
 const SCHEDULE_TTL = 6 * HOUR;
 const MINUTES_TTL = 7 * 24 * HOUR;
+const BOX_ERROR_TTL = 10 * 60 * 1000;
 // Saison précédente : la clé était rafraîchie chaque semaine quand c'était la courante ;
 // on la recharge encore tous les 30 jours pour ne pas figer un instantané de mi-saison.
 const PREVIOUS_MINUTES_TTL = 30 * 24 * HOUR;
@@ -56,21 +57,26 @@ export function getSchedule({ area, fetchJson: get, now }) {
 }
 
 /**
- * null si le boxscore n'existe pas encore (403/404 : match pas commencé) ou
- * en cas d'erreur (la carte affichera « Absents indisponibles »).
- * Seuls les matchs terminés sont mis en cache, pour toujours.
+ * Résumé sans score de la feuille de match. Seuls les matchs terminés sont mis en cache, pour toujours.
+ * En cas d'échec, l'erreur est propagée (avec son code HTTP : 403 = blocage nba.com) et mémorisée
+ * 10 min, pendant lesquelles on ne redemande pas : insister prolonge un blocage.
  */
-export async function getBoxInfo({ area, fetchJson: get }, gameId) {
+export async function getBoxInfo({ area, fetchJson: get, now }, gameId) {
   const key = `box:${gameId}`;
+  const errKey = `boxerr:${gameId}`;
   const hit = (await area.get(key))[key];
   if (hit) return hit;
+  const failed = (await area.get(errKey))[errKey];
+  if (failed && now.getTime() - failed.at < BOX_ERROR_TTL) throw new HttpError(failed.status, boxscoreUrl(gameId));
+  let info;
   try {
-    const info = summarizeBox((await get(boxscoreUrl(gameId))).game);
-    if (info.status === 3) await area.set({ [key]: info });
-    return info;
-  } catch {
-    return null;
+    info = summarizeBox((await get(boxscoreUrl(gameId))).game);
+  } catch (err) {
+    await area.set({ [errKey]: { at: now.getTime(), status: err.status ?? 0 } });
+    throw err;
   }
+  if (info.status === 3) await area.set({ [key]: info });
+  return info;
 }
 
 /** @returns {Promise<{ok: boolean, index: import('../logic/weighting.js').MinutesIndex}>} */

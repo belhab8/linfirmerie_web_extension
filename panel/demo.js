@@ -5,7 +5,7 @@
 // Journée affichée par défaut : 25 déc. 2026.
 //  - 1er match : boxscore terminé réel (NYK–SAS)
 //  - 2e match : boxscore « en cours » (fixture construite, joueurs NYK/SAS réattribués aux équipes de l'affiche)
-//  - autres : 403, donc « Absents indisponibles »
+//  - autres : 404, donc « Absents indisponibles » (pas 403, qui signifierait un blocage)
 
 import { SCHEDULE_URL, boxscoreUrl, minutesUrl, HttpError } from '../src/data/sources.js';
 import { parseSchedule } from '../src/logic/schedule.js';
@@ -36,7 +36,7 @@ export function demoFetchJson(fixtures) {
   };
   return async (url) => {
     if (url in routes) return structuredClone(routes[url]);
-    throw new HttpError(403, url);
+    throw new HttpError(404, url);
   };
 }
 

@@ -113,8 +113,21 @@ test('getBoxInfo: match en cours jamais mis en cache', async () => {
   assert.equal(d.calls(), 2);
 });
 
-test('getBoxInfo: 403 => null', async () => assert.equal(await getBoxInfo(deps({}, 403), ID), null));
-test('getBoxInfo: 500 => null', async () => assert.equal(await getBoxInfo(deps({}, 500), ID), null));
+test('getBoxInfo: erreur HTTP propagée avec son code (403 = blocage nba.com)', async () => {
+  await assert.rejects(getBoxInfo(deps({}, 403), ID), (e) => e instanceof HttpError && e.status === 403);
+  await assert.rejects(getBoxInfo(deps({}, 500), ID), (e) => e.status === 500);
+});
+
+test('getBoxInfo: échec mémorisé 10 min (pas de nouvelle requête), puis nouvel essai', async () => {
+  const d = deps({}, 403);
+  await assert.rejects(getBoxInfo(d, ID));
+  d.now = new Date(NOW.getTime() + 9 * 60 * 1000);
+  await assert.rejects(getBoxInfo(d, ID), (e) => e.status === 403);
+  assert.equal(d.calls(), 1);
+  d.now = new Date(NOW.getTime() + 11 * 60 * 1000);
+  await assert.rejects(getBoxInfo(d, ID));
+  assert.equal(d.calls(), 2);
+});
 
 test('getMinutesIndex: deux saisons chargées', async () => {
   const d = deps({ [minutesUrl('2026-27')]: load('minutes_current.json'), [minutesUrl('2025-26')]: load('minutes_previous.json') });

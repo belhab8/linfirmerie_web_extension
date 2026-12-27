@@ -24,7 +24,8 @@ Première version.
 ### Robustesse
 - Cache local : calendrier 6 h, matchs terminés conservés, minutes 7 jours (saison précédente 30 jours), servies tout de suite même périmées puis rafraîchies en arrière-plan.
 - Une source en panne n'empêche pas le reste de s'afficher : « Absents indisponibles » sur la carte concernée, « Pondération indisponible » (tous les absents affichés) si les minutes manquent.
-- Blocage 403 de nba.com expliqué, avec un nouvel essai automatique espacé (15 min).
+- Blocage 403 de nba.com expliqué (y compris quand seules les feuilles de match sont bloquées), avec un nouvel essai automatique espacé (15 min).
+- Moins de requêtes vers nba.com : 3 au plus en même temps, chargement d'un jour seulement quand la navigation s'arrête (synchro de l'onglet nba.com comprise), aucune requête pour un match pas encore commencé, échec mémorisé 10 min.
 
 ### Confidentialité
 - Aucune donnée collectée, aucun serveur, aucun compte. Les en-têtes nba.com ne sont ajoutés qu'aux requêtes de l'extension.

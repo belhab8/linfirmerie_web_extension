@@ -13,7 +13,8 @@ Les documents de conception (`docs/superpowers/`, `docs/references/`) sont locau
 6. **Fuseau du navigateur**, jamais Paris en dur (la communauté inclut le Québec).
 7. **Pas de logo NBA.** Le nom est « L'Infirmerie » tout court ; « NBA » n'apparaît que dans les descriptions.
 8. **Direction artistique « L'Ardoise »** (dark mode monochrome Zinc, Poppins embarquée localement, bordures 1px, pas d'ombres, ambre `#F59E0B` uniquement pour l'étoile ★ des cadres). Variables CSS dans `panel/panel.css`, pas de Tailwind.
-9. **Ne jamais faire de `curl` ni de requêtes scriptées vers `cdn.nba.com` / `stats.nba.com` depuis le poste** : Akamai bloque l'IP (vécu le 27/12/2026). Tester avec le mode démo (`panel/panel.html?demo`) ou les pages `dev/` dans Chrome.
+9. **Sobriété réseau** : au plus 3 requêtes simultanées (`mapSettled`), aucune feuille de match demandée avant le début du match (`needsBoxscore`), échecs mémorisés 10 min. Akamai bloque les rafales.
+10. **Ne jamais faire de `curl` ni de requêtes scriptées vers `cdn.nba.com` / `stats.nba.com` depuis le poste** : Akamai bloque l'IP (vécu le 27/12/2026). Tester avec le mode démo (`panel/panel.html?demo`) ou les pages `dev/` dans Chrome.
 
 ## Règles métier
 

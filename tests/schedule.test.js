@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parseSchedule, defaultDayIndex, dayLabel, startTimeLabel, dayIndexFor, navBounds, dayAfterRefresh } from '../src/logic/schedule.js';
+import { parseSchedule, defaultDayIndex, dayLabel, startTimeLabel, dayIndexFor, navBounds, dayAfterRefresh, needsBoxscore } from '../src/logic/schedule.js';
 
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/schedule.json', import.meta.url)));
 
@@ -102,4 +102,14 @@ test('dayAfterRefresh: jour choisi par l\'utilisateur conservé', () => {
 test('dayAfterRefresh: jour choisi disparu ou hors bornes => le plus proche autorisé', () => {
   assert.equal(dayAfterRefresh(season, new Date('2026-12-27T10:00:00Z'), '2026-12-28', false), 2);
   assert.equal(dayAfterRefresh([], new Date(), '2026-12-28', false), -1);
+});
+
+test('needsBoxscore: pas de requête pour un match pas encore commencé ni reporté', () => {
+  const now = new Date('2026-12-27T20:00:00Z');
+  const g = (over) => ({ status: 1, postponed: false, startUtc: '2026-12-28T00:00:00Z', ...over });
+  assert.equal(needsBoxscore(g({}), now), false); // à venir
+  assert.equal(needsBoxscore(g({ startUtc: '2026-12-27T19:30:00Z' }), now), true); // heure passée, calendrier pas à jour
+  assert.equal(needsBoxscore(g({ status: 2 }), now), true);
+  assert.equal(needsBoxscore(g({ status: 3, startUtc: '2026-12-25T17:00:00Z' }), now), true);
+  assert.equal(needsBoxscore(g({ postponed: true, startUtc: '2026-12-27T19:30:00Z' }), now), false);
 });
