@@ -2,7 +2,7 @@
 
 Extension Chrome pour la communauté NBA francophone : elle liste les matchs de la nuit et, pour chacun, les **joueurs absents qui comptent**, **sans jamais révéler de score**. Le but : choisir son replay le matin, sans se spoiler.
 
-> **État :** en développement (étapes 1 à 5 sur 7 du plan). Calendrier, pondération, extraction des absents et modèle de carte sont faits et testés. La popup affiche pour l'instant « En construction ». On peut voir le résultat dans le terminal avec `npm run apercu`.
+> **État :** en développement (étapes 1 à 6 sur 7 du plan). Calendrier, pondération, extraction des absents, modèle de carte, accès aux données et cache sont faits et testés. La popup affiche pour l'instant « En construction ». On peut voir le résultat dans le terminal avec `npm run apercu`.
 
 ## Fonctionnement
 
@@ -65,6 +65,12 @@ Tant que le dossier `spike/` existe (il sera supprimé à l'étape 7) :
 2. Ouvrir `chrome-extension://<ID>/spike/capture.html` et cliquer sur **Capturer**.
 3. Résultat attendu : **200** pour `schedule.json`, `boxscore_final.json`, `minutes_current.json` et `minutes_previous.json`. Un 403 sur `boxscore_other` est normal (match pas encore joué).
 
+### Vérifier les sources et le cache (page de vérification)
+
+Tant que `spike/` existe : ouvrir `chrome-extension://<ID>/spike/sources.html` et cliquer sur **Lancer**. La page appelle le vrai code de l'extension deux fois de suite et affiche :
+- pour le calendrier, chaque boxscore de la journée par défaut et les minutes : la durée du 1er et du 2e passage. Le 2e doit être quasi instantané, sauf pour les matchs pas encore terminés, qui ne sont jamais mis en cache ;
+- le contenu de `chrome.storage.local` (clés et tailles). Le bouton **Vider le cache** permet de repartir de zéro.
+
 Les sources NBA refusent les requêtes faites **hors navigateur** (`curl` reçoit 403, `stats.nba.com` ne répond pas). C'est pourquoi les fixtures se capturent depuis l'extension.
 
 ### Fixtures de test
@@ -90,8 +96,11 @@ src/logic/               logique pure, sans chrome.*, testée sous Node
   absents.js             qui est absent (terminé / en cours), résumé sans score
   reasons.js             raisons d'absence en français
   card.js                modèle de carte affichable (liste blanche anti-spoiler)
+src/data/                accès réseau et cache (chrome.storage.local injecté)
+  cache.js               cache avec durée de vie, valeur périmée resservie si échec
+  sources.js             URLs NBA, fetchJson (timeout 10 s), getSchedule / getBoxInfo / getMinutesIndex
 scripts/apercu.js        aperçu des cartes dans le terminal
-spike/                   page de capture jetable (supprimée à l'étape 7)
+spike/                   pages de capture et de vérification jetables (supprimées à l'étape 7)
 tests/                   tests node:test + fixtures
 docs/superpowers/        design (specs/) et plan d'implémentation (plans/)
 ```
