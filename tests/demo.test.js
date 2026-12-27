@@ -35,3 +35,11 @@ test('démo: le match "en cours" garde le gameId de son affiche', async () => {
   const g2 = parseSchedule(fixtures.schedule)[0].games[1];
   assert.equal((await get(boxscoreUrl(g2.gameId))).game.gameId, g2.gameId);
 });
+
+test('démo: les absents du match "en cours" portent les équipes de son affiche', async () => {
+  const get = demoFetchJson(fixtures);
+  const g2 = parseSchedule(fixtures.schedule)[0].games[1];
+  const box = (await get(boxscoreUrl(g2.gameId))).game;
+  assert.equal(box.awayTeam.teamTricode, g2.away.tricode);
+  assert.equal(box.homeTeam.teamTricode, g2.home.tricode);
+});

@@ -10,16 +10,14 @@ function el(doc, tag, className, text) {
   return node;
 }
 
-function absentItem(doc, a, tier) {
+function absentItem(doc, a, tier, withTeam) {
   const li = el(doc, 'li', `absent ${tier}`);
   const line = el(doc, 'div', 'absent-line');
   if (tier === 'cadre') line.append(el(doc, 'span', 'star', '★'));
   else if (tier === 'rotation') line.append(el(doc, 'span', 'dot', '·'));
-  line.append(
-    el(doc, 'span', 'name', a.name),
-    el(doc, 'span', 'team', a.team),
-    el(doc, 'span', 'reason', a.reason),
-  );
+  line.append(el(doc, 'span', 'name', a.name));
+  if (withTeam) line.append(el(doc, 'span', 'team', a.team));
+  line.append(el(doc, 'span', 'reason', a.reason));
   li.append(line);
   if (a.detail) li.append(el(doc, 'div', 'detail', a.detail));
   return li;
@@ -44,11 +42,25 @@ export function renderCard(doc, card) {
     return root;
   }
 
+  const teams = [card.away.tricode, card.home.tricode]; // extérieur d'abord, comme l'affiche
+
   if (cadre.length + rotation.length > 0) {
-    const list = el(doc, 'ul', 'absents');
-    for (const a of cadre) list.append(absentItem(doc, a, 'cadre'));
-    for (const a of rotation) list.append(absentItem(doc, a, 'rotation'));
-    root.append(list);
+    // Un bloc par équipe : cadres puis rotation (déjà triés par minutes).
+    for (const tri of teams) {
+      const mine = [...cadre.filter((a) => a.team === tri).map((a) => [a, 'cadre']),
+        ...rotation.filter((a) => a.team === tri).map((a) => [a, 'rotation'])];
+      if (mine.length === 0 && !played) continue;
+      const block = el(doc, 'section', 'team-block');
+      block.append(el(doc, 'h3', 'team-name', tri));
+      if (mine.length === 0) {
+        block.append(el(doc, 'p', 'notice', 'Aucun absent majeur'));
+      } else {
+        const list = el(doc, 'ul', 'absents');
+        for (const [a, tier] of mine) list.append(absentItem(doc, a, tier, false));
+        block.append(list);
+      }
+      root.append(block);
+    }
   } else if (played) {
     root.append(el(doc, 'p', 'notice', 'Aucun absent majeur'));
   }
@@ -57,7 +69,8 @@ export function renderCard(doc, card) {
     const details = el(doc, 'details', 'more');
     details.append(el(doc, 'summary', '', `voir tous les absents (${masque.length})`));
     const list = el(doc, 'ul', 'absents');
-    for (const a of masque) list.append(absentItem(doc, a, 'masque'));
+    const rank = (a) => (teams.indexOf(a.team) + 3) % 3; // équipe inconnue en dernier
+    for (const a of [...masque].sort((x, y) => rank(x) - rank(y))) list.append(absentItem(doc, a, 'masque', true));
     details.append(list);
     root.append(details);
   }

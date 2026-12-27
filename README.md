@@ -14,6 +14,7 @@ Extension Chrome pour la communauté NBA francophone : elle liste les matchs de 
   - ★ **cadre** : plus de 27 min.
   - **rotation** : de 15 à 27 min, ou aucune minute sur deux saisons.
   - **masqué** : moins de 15 min, affiché seulement en dépliant « voir tous les absents ».
+- **Affichage par équipe** : dans chaque carte, un bloc par équipe (l'équipe à l'extérieur d'abord), avec les cadres puis la rotation, triés par minutes. Une équipe sans absent notable affiche « Aucun absent majeur ». « Voir tous les absents » liste les masqués, triés par équipe.
 - **Zéro spoiler** : seuls les équipes, l'heure, l'état (« En cours », « À venir », « Reporté ») et les absents sont affichés. Jamais de score, de quart-temps, de leaders ni de bilan.
 
 Tout tourne dans l'extension : pas de serveur, pas de compte. Les sources NBA ne sont pas officielles et peuvent changer sans préavis.

@@ -20,6 +20,11 @@ class FakeEl {
     for (const c of this.children) if (c instanceof FakeEl) { if (c.tagName === tag) out.push(c); out.push(...c.findAll(tag)); }
     return out;
   }
+  byClass(cls) {
+    const out = [];
+    for (const c of this.children) if (c instanceof FakeEl) { if (c.className.split(' ').includes(cls)) out.push(c); out.push(...c.byClass(cls)); }
+    return out;
+  }
 }
 const doc = { createElement: (tag) => new FakeEl(tag) };
 
@@ -92,4 +97,44 @@ test('cadre marqué ★ et détail affiché', () => {
   assert.match(text, /A\. Star/);
   assert.match(text, /Blessure/);
   assert.match(text, /Left Knee; Sprain/);
+});
+
+const A = (name, team, reason = 'Blessure') => ({ name, team, reason, detail: null });
+
+test('absents groupés par équipe, extérieur d\'abord, cadres puis rotation', () => {
+  const card = emptyCard({ absents: {
+    cadre: [A('N. Star', 'NYK')],
+    rotation: [A('B. Role', 'BOS'), A('N. Role', 'NYK')],
+    masque: [],
+  } });
+  const blocks = renderCard(doc, card).byClass('team-block');
+  assert.equal(blocks.length, 2);
+  assert.equal(blocks[0].byClass('team-name')[0].textContent, 'BOS');
+  assert.deepEqual(blocks[0].byClass('name').map((n) => n.textContent), ['B. Role']);
+  assert.equal(blocks[1].byClass('team-name')[0].textContent, 'NYK');
+  assert.deepEqual(blocks[1].byClass('name').map((n) => n.textContent), ['N. Star', 'N. Role']);
+});
+
+test('pas d\'étiquette d\'équipe sur les noms dans les blocs', () => {
+  const card = emptyCard({ absents: { cadre: [A('N. Star', 'NYK')], rotation: [], masque: [] } });
+  for (const block of renderCard(doc, card).byClass('team-block')) assert.equal(block.byClass('team').length, 0);
+});
+
+test('une équipe sans absent majeur l\'indique', () => {
+  const card = emptyCard({ absents: { cadre: [A('B. Star', 'BOS')], rotation: [], masque: [] } });
+  const [, home] = renderCard(doc, card).byClass('team-block');
+  assert.match(home.textContent, /NYK.*Aucun absent majeur/);
+});
+
+test('aucun absent majeur des deux côtés: un seul message, pas de blocs', () => {
+  const el = renderCard(doc, emptyCard({}));
+  assert.equal(el.byClass('team-block').length, 0);
+  assert.equal(el.byClass('notice').length, 1);
+});
+
+test('tous les absents: triés par équipe (extérieur d\'abord) avec étiquette', () => {
+  const masque = [A('N. Un', 'NYK'), A('B. Un', 'BOS'), A('N. Deux', 'NYK'), A('B. Deux', 'BOS')];
+  const [details] = renderCard(doc, emptyCard({ absents: { cadre: [], rotation: [], masque } })).findAll('DETAILS');
+  assert.deepEqual(details.byClass('name').map((n) => n.textContent), ['B. Un', 'B. Deux', 'N. Un', 'N. Deux']);
+  assert.deepEqual(details.byClass('team').map((n) => n.textContent), ['BOS', 'BOS', 'NYK', 'NYK']);
 });

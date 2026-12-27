@@ -4,7 +4,7 @@
 //
 // Journée affichée par défaut : 25 déc. 2026.
 //  - 1er match : boxscore terminé réel (NYK–SAS)
-//  - 2e match : boxscore « en cours » (fixture construite, absents NYK/SAS)
+//  - 2e match : boxscore « en cours » (fixture construite, joueurs NYK/SAS réattribués aux équipes de l'affiche)
 //  - autres : 403, donc « Absents indisponibles »
 
 import { SCHEDULE_URL, boxscoreUrl, minutesUrl, HttpError } from '../src/data/sources.js';
@@ -25,6 +25,8 @@ export function demoFetchJson(fixtures) {
   const [g1, g2] = parseSchedule(fixtures.schedule)[0].games;
   const live = structuredClone(fixtures.live);
   live.game.gameId = g2.gameId;
+  live.game.awayTeam.teamTricode = g2.away.tricode;
+  live.game.homeTeam.teamTricode = g2.home.tricode;
   const routes = {
     [SCHEDULE_URL]: fixtures.schedule,
     [boxscoreUrl(g1.gameId)]: fixtures.final,
