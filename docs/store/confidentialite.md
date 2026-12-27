@@ -2,7 +2,7 @@
 
 *Dernière mise à jour : 27 décembre 2026*
 
-L'Infirmerie est une extension Chrome open source ([code source](https://github.com/belhab8/linfirmerie_web_extension)) qui affiche les joueurs absents des matchs NBA, sans spoiler.
+L'Infirmerie est une extension Chrome qui affiche les joueurs absents des matchs NBA, sans spoiler.
 
 ## Données collectées
 
@@ -18,7 +18,7 @@ L'Infirmerie est une extension Chrome open source ([code source](https://github.
 
 | Permission | Pourquoi |
 |---|---|
-| `storage` | Cache local des données NBA. |
+| `storage` | Pour garder en cache local les données NBA. |
 | `sidePanel` | Afficher l'extension dans le panneau latéral de Chrome. |
 | `declarativeNetRequestWithHostAccess` | Les sources NBA n'acceptent que des requêtes venant de nba.com : l'extension ajoute les en-têtes `Referer`/`Origin` de nba.com à **ses propres** requêtes uniquement. |
 | `https://cdn.nba.com/*`, `https://stats.nba.com/*` | Télécharger le calendrier, les feuilles de match et les minutes jouées. |

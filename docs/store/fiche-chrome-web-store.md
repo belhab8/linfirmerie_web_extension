@@ -4,7 +4,7 @@ Textes prêts à coller dans le tableau de bord développeur du Chrome Web Store
 
 ## Fiche
 
-**Nom** (vient du manifest) : L'Infirmerie — NBA
+**Nom** (vient du manifest) : L'Infirmerie NBA
 
 **Résumé** (vient du manifest, 132 caractères max) :
 > Les joueurs absents de chaque match, sans spoiler, pour choisir ton replay.
@@ -21,9 +21,9 @@ Textes prêts à coller dans le tableau de bord développeur du Chrome Web Store
 > • Cartes repliées par défaut : « 2 cadres et 1 rotation manquants » en un coup d'œil.
 > • Panneau latéral qui reste ouvert pendant que tu navigues, se rafraîchit tout seul toutes les heures, et suit la date de la page nba.com/games.
 > • Calendrier pour remonter les jours, heures affichées dans ton fuseau.
-> • Lien direct vers la page du match sur nba.com (astuce : active « Hide scores » sur nba.com/games avant).
+> • Lien direct vers la page du match sur nba.com.
 >
-> Gratuit, open source, sans compte, sans publicité, sans collecte de données.
+> Gratuit, sans compte, sans publicité, sans collecte de données.
 >
 > Projet personnel, non commercial, sans lien avec la NBA. Les données proviennent des pages publiques de nba.com et peuvent changer sans préavis.
 >
