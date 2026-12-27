@@ -23,7 +23,7 @@ Si des utilisateurs normaux se font bloquer comme le développeur, l'approche «
 Le panneau peut rester ouvert des heures sans se mettre à jour (il faut le fermer et le rouvrir). Proposition : recharger quand on revient sur le panneau après plus de 15 min, ou ajouter un bouton ↻.
 
 ### F4 — Autres indicateurs sans spoiler · L
-Repris de `daily_dashboard.py` (projet précédent) :
+Repris de `docs/references/daily_dashboard.py` (projet précédent) :
 - **Match serré** : écart < 11 pts à la fin du 3e QT ou < 6 pts en fin de match ;
 - **Choc au sommet** : deux équipes du top 10 au net rating (`stats.nba.com`, LeagueDashTeamStats Advanced) ;
 - **Grosse perf** : 40 pts ou triple-double.

@@ -139,6 +139,7 @@ scripts/apercu.js        aperçu des cartes dans le terminal
 dev/                     pages de capture et de vérification (exclues du paquet publié)
 tests/                   tests node:test + fixtures
 docs/superpowers/        design (specs/) et plan d'implémentation (plans/)
+docs/references/         direction artistique « L'Ardoise » et code Python du projet précédent (daily_dashboard.py)
 ```
 
 ## Documentation
@@ -148,7 +149,7 @@ docs/superpowers/        design (specs/) et plan d'implémentation (plans/)
 - Historique : `CHANGELOG.md`
 - Idées et travaux à venir : `BACKLOG.md`
 - Règles pour les agents IA et les contributeurs : `AGENTS.md`
-- Direction artistique : `docs/direction_artistique_ardoise.md`
+- Direction artistique : `docs/references/direction_artistique_ardoise.md`
 
 ## Publication (à venir)
 
