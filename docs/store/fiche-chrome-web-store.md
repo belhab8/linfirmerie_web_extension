@@ -1,13 +1,13 @@
-# Fiche Chrome Web Store — L'Infirmerie // NBA
+# Fiche Chrome Web Store — L'Infirmerie
 
 Textes prêts à coller dans le tableau de bord développeur du Chrome Web Store (langue : **français**).
 
 ## Fiche
 
-**Nom** (vient du manifest) : L'Infirmerie NBA
+**Nom** (vient du manifest) : L'Infirmerie
 
 **Résumé** (vient du manifest, 132 caractères max) :
-> Les joueurs absents de chaque match, sans spoiler, pour choisir ton replay.
+> Les joueurs absents de chaque match NBA, sans spoiler, pour choisir ton replay.
 
 **Catégorie** : Divertissement (ou Sports si la catégorie est proposée).
 

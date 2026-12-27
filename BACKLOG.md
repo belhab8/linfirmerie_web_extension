@@ -1,4 +1,4 @@
-# Backlog — L'Infirmerie //
+# Backlog — L'Infirmerie
 
 Idées et travaux hors de la v1. Chaque entrée : **valeur** pour l'utilisateur, **effort** estimé, **risques / questions ouvertes**.
 Un élément passe en développement après une discussion de design (brainstorming), puis il est retiré d'ici et noté dans `CHANGELOG.md`.

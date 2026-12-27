@@ -1,4 +1,4 @@
-# Politique de confidentialité — L'Infirmerie // NBA
+# Politique de confidentialité — L'Infirmerie
 
 *Dernière mise à jour : 27 décembre 2026*
 
