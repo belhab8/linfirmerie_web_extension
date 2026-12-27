@@ -2,7 +2,7 @@
 
 Extension Chrome pour la communauté NBA francophone : elle liste les matchs de la nuit et, pour chacun, les **joueurs absents qui comptent**, **sans jamais révéler de score**. Le but : choisir son replay le matin, sans se spoiler.
 
-> **État :** en développement (étapes 1 à 3 sur 7 du plan). La logique « calendrier » et « pondération » est faite et testée. La popup affiche pour l'instant « En construction ».
+> **État :** en développement (étapes 1 à 4 sur 7 du plan). Calendrier, pondération et extraction des absents sont faits et testés. La popup affiche pour l'instant « En construction ». On peut voir le résultat dans le terminal avec `npm run apercu`.
 
 ## Fonctionnement
 
@@ -36,6 +36,15 @@ node --test tests/schedule.test.js    # un seul fichier
 ```
 
 Les tests tournent hors ligne sur des **données NBA réelles enregistrées** dans `tests/fixtures/` (voir plus bas).
+
+### Aperçu dans le terminal
+
+```bash
+npm run apercu                                   # match terminé + match en cours des fixtures
+npm run apercu -- chemin/vers/boxscore_XXXX.json # n'importe quel boxscore capturé
+```
+
+Affiche les absents de chaque match classés par palier (⭐ cadres, rotation, masqués), avec la raison en français et les minutes par match. C'est ce que contiendra la popup, en texte.
 
 ### Test manuel dans Chrome
 
@@ -78,6 +87,9 @@ popup/                   interface (en construction)
 src/logic/               logique pure, sans chrome.*, testée sous Node
   schedule.js            calendrier, jour par défaut, libellés
   weighting.js           saisons, minutes par match, paliers
+  absents.js             qui est absent (terminé / en cours), résumé sans score
+  reasons.js             raisons d'absence en français
+scripts/apercu.js        aperçu des absents dans le terminal
 spike/                   page de capture jetable (supprimée à l'étape 7)
 tests/                   tests node:test + fixtures
 docs/superpowers/        design (specs/) et plan d'implémentation (plans/)

@@ -30,7 +30,7 @@ Le design (`docs/superpowers/specs/`) fait autorité. Le plan (`docs/superpowers
 
 ## Façon de travailler avec l'utilisateur
 
-- Le plan s'exécute **étape par étape**. Après chaque étape : un commit, puis une **rétro en français** (ce qui a été fait, les décisions prises, les résultats des tests), et on **attend la validation** avant l'étape suivante.
+- Le plan s'exécute **étape par étape**. Après chaque étape : un commit, puis une **rétro en français** (ce qui a été fait, les décisions prises, les résultats des tests, et une partie **« Ce que tu peux tester »** avec les commandes ou manipulations concrètes), et on **attend la validation** avant l'étape suivante.
 - Les décisions prises en cours de route sont notées dans le journal `.superpowers/sdd/<plan>/progress.md` (ignoré par git) sous la forme `Ruling:`.
 - Branche de travail : `feat/absents-popup`. Messages de commit en français, préfixés `feat:` / `test:` / `chore:` / `docs:`.
 - Tenir `CHANGELOG.md` à jour à chaque étape.
