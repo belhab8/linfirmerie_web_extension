@@ -1,4 +1,4 @@
-// Page de vérification jetable (supprimée en Task 7) : exerce src/data/sources.js
+// Page de vérification (dev/, exclue du paquet publié) : exerce src/data/sources.js
 // dans Chrome, avec le vrai chrome.storage.local et la vraie règle d'en-têtes.
 
 import { fetchJson, getSchedule, getBoxInfo, getMinutesIndex } from '../src/data/sources.js';

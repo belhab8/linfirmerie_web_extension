@@ -2,7 +2,7 @@
 
 Extension Chrome pour la communauté NBA francophone : elle liste les matchs de la nuit et, pour chacun, les **joueurs absents qui comptent**, **sans jamais révéler de score**. Le but : choisir son replay le matin, sans se spoiler.
 
-> **État :** en développement (étapes 1 à 6 sur 7 du plan). Calendrier, pondération, extraction des absents, modèle de carte, accès aux données et cache sont faits et testés. La popup affiche pour l'instant « En construction ». On peut voir le résultat dans le terminal avec `npm run apercu`.
+> **État :** version 0.1.0 fonctionnelle, en développement (les 7 étapes du plan sont faites). Pas encore publiée sur le Chrome Web Store.
 
 ## Fonctionnement
 
@@ -11,7 +11,7 @@ Extension Chrome pour la communauté NBA francophone : elle liste les matchs de 
   - Match terminé : les joueurs qui n'ont pas joué.
   - Match en cours ou à venir : les joueurs déclarés inactifs.
 - **Pondération** : minutes par match (`stats.nba.com`).
-  - ⭐ **cadre** : plus de 25 min.
+  - ★ **cadre** : plus de 25 min.
   - **rotation** : de 10 à 25 min, ou aucune minute sur deux saisons.
   - **masqué** : moins de 10 min, affiché seulement en dépliant « voir tous les absents ».
 - **Zéro spoiler** : seuls les équipes, l'heure, l'état (« En cours », « À venir », « Reporté ») et les absents sont affichés. Jamais de score, de quart-temps, de leaders ni de bilan.
@@ -46,32 +46,50 @@ npm run apercu -- chemin/vers/boxscore_XXXX.json # n'importe quel boxscore captu
 
 Affiche la **carte** de chaque match (équipes, heure dans ton fuseau, état, absents ⭐ cadres puis rotation triés par minutes, puis « voir tous les absents »). C'est exactement ce que la popup aura le droit d'afficher, en version texte.
 
-### Test manuel dans Chrome
+### Test manuel dans Chrome (popup réelle)
 
-> **Jusqu'à l'étape 7**, la popup est une page provisoire (« En construction ») qui ne fait **aucun appel réseau**. C'est normal. Pour observer les appels NBA d'ici là, utiliser la page de capture (section suivante) : clic droit → Inspecter → onglet Réseau, puis « Capturer ».
-
-1. Après chaque modification du code, cliquer sur l'icône ⟳ de l'extension dans `chrome://extensions`. Fermer et rouvrir la popup ne suffit pas pour le manifest ni les règles.
-2. Ouvrir la popup, puis clic droit dans la popup → **Inspecter**. On obtient ainsi la console et l'onglet **Réseau** de la popup, utiles pour voir les appels à `cdn.nba.com` et `stats.nba.com` et leurs codes HTTP.
-3. Points à vérifier à chaque version :
-   - aucun score ni chiffre de match visible nulle part ;
+1. Après chaque modification du code, cliquer sur l'icône ⟳ de l'extension dans `chrome://extensions`.
+2. Cliquer sur l'icône `A//` de l'extension. La popup charge la nuit passée.
+3. Clic droit dans la popup → **Inspecter** : console et onglet **Réseau** (appels à `cdn.nba.com` / `stats.nba.com` et leurs codes HTTP).
+4. Checklist :
+   - aucun score ni chiffre de match visible (seules les heures et le compteur « voir tous les absents (n) ») ;
    - les heures sont dans ton fuseau ;
-   - la journée par défaut est bien la nuit passée.
+   - la journée par défaut est la nuit passée ; ◀ remonte les jours, ▶ va jusqu'aux matchs de ce soir ;
+   - « voir tous les absents » se déplie ;
+   - Wi-Fi coupé et cache vidé : message « Impossible de joindre les données NBA » + bouton **Réessayer** ;
+   - si possible un soir : un match en cours affiche le badge « En cours » et seulement les inactifs déclarés.
 
-### Vérifier l'accès aux sources NBA (page de capture)
+### Mode démo (sans réseau)
 
-Tant que le dossier `spike/` existe (il sera supprimé à l'étape 7) :
+Ouvrir dans un onglet : `chrome-extension://<ID>/popup/popup.html?demo` (l'**ID** se trouve dans `chrome://extensions`).
 
-1. Copier l'**ID** de l'extension dans `chrome://extensions`.
-2. Ouvrir `chrome-extension://<ID>/spike/capture.html` et cliquer sur **Capturer**.
+La popup s'affiche à partir des fixtures, sans aucun appel réseau, sur la journée du 25 déc. 2026 :
+- 1er match : vrai match terminé NYK–SAS ;
+- 2e match : simulation « En cours » (mêmes absents NYK/SAS, sur une autre affiche) ;
+- autres matchs : « Absents indisponibles », ce qui montre l'état d'erreur par carte.
+
+Utile pour vérifier l'affichage et l'anti-spoiler quand la NBA bloque ton IP (voir plus bas).
+
+### Pages de développement (`dev/`)
+
+Pages ouvertes via `chrome-extension://<ID>/dev/…`. Elles ne font pas partie de l'extension publiée.
+
+**Vérifier l'accès aux sources NBA (page de capture)**
+
+1. Ouvrir `chrome-extension://<ID>/dev/capture.html` et cliquer sur **Capturer**.
 3. Résultat attendu : **200** pour `schedule.json`, `boxscore_final.json`, `minutes_current.json` et `minutes_previous.json`. Un 403 sur `boxscore_other` est normal (match pas encore joué).
 
-### Vérifier les sources et le cache (page de vérification)
+**Vérifier les sources et le cache**
 
-Tant que `spike/` existe : ouvrir `chrome-extension://<ID>/spike/sources.html` et cliquer sur **Lancer**. La page appelle le vrai code de l'extension deux fois de suite et affiche :
+Ouvrir `chrome-extension://<ID>/dev/sources.html` et cliquer sur **Lancer**. La page appelle le vrai code de l'extension deux fois de suite et affiche :
 - pour le calendrier, chaque boxscore de la journée par défaut et les minutes : la durée du 1er et du 2e passage. Le 2e doit être quasi instantané, sauf pour les matchs pas encore terminés, qui ne sont jamais mis en cache ;
 - le contenu de `chrome.storage.local` (clés et tailles). Le bouton **Vider le cache** permet de repartir de zéro.
 
 Les sources NBA refusent les requêtes faites **hors navigateur** (`curl` reçoit 403, `stats.nba.com` ne répond pas). C'est pourquoi les fixtures se capturent depuis l'extension.
+
+### Si la NBA bloque ton IP (403 « Access Denied »)
+
+Akamai, le service qui protège `cdn.nba.com`, peut bloquer temporairement une IP qui a envoyé des requêtes ressemblant à un robot (des `curl`, des rafales). Pour le vérifier, ouvrir `https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json` dans un onglet normal : si on voit « Access Denied », c'est l'IP qui est bloquée et le code n'y est pour rien. Attendre (de quelques dizaines de minutes à quelques heures) et utiliser le mode démo en attendant. **Ne jamais faire de `curl` vers la NBA depuis le poste de développement.**
 
 ### Fixtures de test
 
@@ -89,7 +107,9 @@ Les sources NBA refusent les requêtes faites **hors navigateur** (`curl` reçoi
 ```
 manifest.json            extension Chrome (Manifest V3)
 rules/nba_headers.json   en-têtes Referer/Origin pour les sources NBA
-popup/                   interface (en construction)
+popup/                   interface : popup.html/css/js, render.js (rendu d'une carte), demo.js (mode démo)
+fonts/                   Poppins (licence OFL, embarquée : aucun appel à Google Fonts)
+icons/                   icônes A// 16/48/128
 src/logic/               logique pure, sans chrome.*, testée sous Node
   schedule.js            calendrier, jour par défaut, libellés
   weighting.js           saisons, minutes par match, paliers
@@ -100,7 +120,7 @@ src/data/                accès réseau et cache (chrome.storage.local injecté)
   cache.js               cache avec durée de vie, valeur périmée resservie si échec
   sources.js             URLs NBA, fetchJson (timeout 10 s), getSchedule / getBoxInfo / getMinutesIndex
 scripts/apercu.js        aperçu des cartes dans le terminal
-spike/                   pages de capture et de vérification jetables (supprimées à l'étape 7)
+dev/                     pages de capture et de vérification (exclues du paquet publié)
 tests/                   tests node:test + fixtures
 docs/superpowers/        design (specs/) et plan d'implémentation (plans/)
 ```
@@ -111,3 +131,8 @@ docs/superpowers/        design (specs/) et plan d'implémentation (plans/)
 - Plan : `docs/superpowers/plans/2026-12-27-absents-nba-popup.md`
 - Historique : `CHANGELOG.md`
 - Règles pour les agents IA et les contributeurs : `AGENTS.md`
+- Direction artistique : `docs/direction_artistique_ardoise.md`
+
+## Publication (à venir)
+
+Le paquet envoyé au Chrome Web Store ne doit contenir que `manifest.json`, `rules/`, `popup/`, `src/`, `fonts/` et `icons/`. En sont exclus `dev/`, `tests/`, `docs/`, `scripts/` et les fichiers Markdown. Le mode démo lit `tests/fixtures/` : il ne fonctionnera donc pas dans la version publiée, et c'est voulu.

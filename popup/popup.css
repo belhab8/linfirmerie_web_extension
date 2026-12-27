@@ -1,0 +1,139 @@
+/* Direction artistique « L'Ardoise // » (docs/direction_artistique_ardoise.md) :
+   monochrome Zinc, dark mode forcé, Poppins, bordures 1px, pas d'ombres.
+   Seule exception de couleur : ambre pour l'étoile des cadres. */
+
+@font-face { font-family: 'Poppins'; font-weight: 400; src: url('../fonts/Poppins-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Poppins'; font-weight: 500; src: url('../fonts/Poppins-Medium.ttf') format('truetype'); }
+@font-face { font-family: 'Poppins'; font-weight: 600; src: url('../fonts/Poppins-SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'Poppins'; font-weight: 700; src: url('../fonts/Poppins-Bold.ttf') format('truetype'); }
+
+:root {
+  --bg-primary: #09090B;
+  --bg-surface: #121215;
+  --bg-elevated: #27272A;
+  --border-subtle: #27272A;
+  --border-strong: #52525B;
+  --text-primary: #FAFAFA;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+  --star: #F59E0B;
+  --danger: #EF4444;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body { width: 360px; min-height: 200px; }
+
+/* En-tête */
+.top {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 12px 16px;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.brand { font-weight: 700; font-size: 16px; letter-spacing: -0.025em; white-space: nowrap; }
+.slash { color: var(--text-muted); }
+.daynav { display: flex; align-items: center; gap: 6px; }
+.day { font-size: 12px; font-weight: 500; color: var(--text-secondary); white-space: nowrap; }
+
+.ghost {
+  min-width: 32px; height: 32px;
+  font: inherit; font-size: 11px;
+  color: var(--text-primary);
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 150ms;
+}
+.ghost:hover:not(:disabled) { background: var(--bg-elevated); }
+.ghost:focus-visible { outline: none; border-color: var(--text-primary); }
+.ghost:disabled { color: var(--text-muted); cursor: default; opacity: .5; }
+
+/* Notes et messages */
+#notes:empty { display: none; }
+.note {
+  margin: 12px 16px 0;
+  padding: 8px 12px;
+  font-size: 12px; font-weight: 500;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+}
+.message { padding: 32px 16px; text-align: center; color: var(--text-secondary); }
+.message .primary {
+  margin-top: 12px;
+  font: inherit; font-weight: 600;
+  padding: 6px 14px;
+  color: var(--bg-primary); background: var(--text-primary);
+  border: 0; border-radius: 6px; cursor: pointer;
+}
+.message .primary:hover { opacity: .9; }
+
+/* Liste et cartes */
+#list { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; }
+
+.card {
+  padding: 12px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+.card-head { display: flex; align-items: baseline; justify-content: space-between; }
+.matchup { font-weight: 600; font-size: 15px; display: flex; gap: 6px; }
+.at { color: var(--text-muted); font-weight: 400; }
+.time { font-size: 12px; font-weight: 500; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.badge {
+  font-size: 11px; font-weight: 500;
+  padding: 1px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  color: var(--text-secondary);
+}
+.badge-live { color: var(--bg-primary); background: var(--text-primary); border-color: var(--text-primary); }
+.teams { margin: 0 0 6px; font-size: 12px; color: var(--text-muted); }
+
+.absents { list-style: none; margin: 0; padding: 0; }
+.absent { padding: 3px 0; }
+.absent-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+.star { color: var(--star); }
+.dot { color: var(--text-muted); width: 12px; text-align: center; }
+.absent.cadre .name { font-weight: 600; }
+.team { font-size: 12px; color: var(--text-secondary); }
+.team::before { content: '('; }
+.team::after { content: ')'; }
+.reason { font-size: 12px; color: var(--text-secondary); }
+.reason::before { content: '— '; }
+.detail { margin-left: 18px; font-size: 11px; color: var(--text-muted); }
+.absent.masque { padding-left: 18px; }
+.absent.masque .name { color: var(--text-secondary); }
+
+.notice { margin: 0; font-size: 12px; color: var(--text-muted); }
+
+.more { margin-top: 4px; }
+.more summary {
+  font-size: 12px; font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  list-style-position: inside;
+}
+.more summary:hover { color: var(--text-primary); }
+.more[open] summary { margin-bottom: 4px; }
+
+.foot {
+  padding: 8px 16px 12px;
+  font-size: 11px; text-align: center;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-subtle);
+}

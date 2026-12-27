@@ -5,6 +5,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 ## [Non publié]
 
 ### Ajouté
+- **Étape 7 — Popup** (`popup/`) : popup 360 px selon la direction artistique « L'Ardoise // » (dark mode monochrome Zinc, Poppins embarquée, bordures 1px, étoile ambre pour les cadres). Navigation ◀ ▶ par journée (jusqu'aux matchs de ce soir), badges « En cours » / « À venir » / « Reporté », absents repliables, notes « Pondération indisponible », message d'erreur avec bouton « Réessayer ». Rendu sans `innerHTML`. Icônes `A//`. **Mode démo** `popup.html?demo` sur les fixtures.
 - **Étape 6 — Données et cache** (`src/data/`) : `fetchJson` avec délai de 10 s, calendrier en cache 6 h, boxscores des matchs terminés en cache pour toujours (jamais ceux en cours), minutes en cache 7 jours (saison précédente pour toujours). Si une source échoue, la valeur périmée en cache est resservie. Si les minutes sont introuvables, la pondération est désactivée proprement. Le cache ne contient aucun score. Page de vérification `spike/sources.html`.
 - **Étape 5 — Carte** (`src/logic/card.js`) : modèle de carte en liste blanche stricte (équipes, heure, état, absents par palier triés par minutes). L'état vient du boxscore s'il existe, sinon du calendrier. Gère les matchs reportés et les boxscores en erreur (« Absents indisponibles »). `npm run apercu` affiche désormais la carte complète.
 - **Étape 4 — Absents** (`src/logic/absents.js`, `src/logic/reasons.js`) : extraction des absents (match terminé : n'a pas joué ; en cours ou à venir : déclaré inactif), joueurs non utilisés affichés « Choix de l'entraîneur », résumé de boxscore sans aucun score, raisons traduites (Blessure, Maladie, Raison personnelle, Suspension, En G League, Choix de l'entraîneur). Outil `npm run apercu`.
@@ -13,5 +14,10 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 - **Étape 1 — Squelette** : manifest MV3 « Absents du soir — basket US », règle `declarativeNetRequest` pour les en-têtes Referer/Origin vers `cdn.nba.com` et `stats.nba.com`, page de capture `spike/` (temporaire), fixtures NBA réelles et fixture « match en cours » construite à la main.
 - Documentation : design, plan d'implémentation, `README.md`, `AGENTS.md`, ce changelog.
 
+### Modifié
+- Les pages `spike/` deviennent `dev/` : elles sont conservées pour la capture de fixtures et la vérification du cache, et exclues du paquet publié.
+- L'étoile des cadres devient ★ ambre (direction artistique) au lieu de l'emoji ⭐.
+
 ### Vérifié
 - Les sources NBA répondent depuis l'extension (200 en 0,3 à 1,1 s). L'approche « tout dans l'extension » est confirmée.
+- Akamai peut bloquer temporairement l'IP du développeur (403 y compris dans un onglet normal). C'est indépendant du code : mode démo en attendant.

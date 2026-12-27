@@ -1,7 +1,22 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head><meta charset="utf-8"><title>Absents du soir</title></head>
-<body style="width:360px;font-family:system-ui,sans-serif">
-  <p>En construction.</p>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="utf-8">
+  <title>Absents du soir</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Absents <span class="slash">//</span></div>
+    <nav class="daynav" aria-label="Changer de jour">
+      <button id="prev" class="ghost" type="button" aria-label="Jour précédent">◀</button>
+      <span id="day" class="day">—</span>
+      <button id="next" class="ghost" type="button" aria-label="Jour suivant">▶</button>
+    </nav>
+  </header>
+  <div id="notes"></div>
+  <main id="list" aria-live="polite"></main>
+  <footer class="foot">Données NBA non officielles · sans spoiler</footer>
+  <script type="module" src="popup.js"></script>
 </body>
 </html>

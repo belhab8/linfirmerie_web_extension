@@ -1,5 +1,5 @@
 // Spike jetable : vérifie que les sources NBA répondent depuis l'extension
-// et produit les fixtures de test. Supprimé en Task 7.
+// et produit les fixtures de test. Conservé dans dev/ (exclu du paquet publié).
 
 const SCHEDULE_URL = 'https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json';
 const boxscoreUrl = (id) => `https://cdn.nba.com/static/json/liveData/boxscore/boxscore_${id}.json`;
