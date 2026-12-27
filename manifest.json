@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Absents du soir — basket US",
+  "version": "0.1.0",
+  "description": "Les joueurs absents de chaque match, sans spoiler, pour choisir ton replay.",
+  "action": {
+    "default_popup": "popup/popup.html"
+  },
+  "permissions": ["storage", "declarativeNetRequestWithHostAccess"],
+  "host_permissions": ["https://cdn.nba.com/*", "https://stats.nba.com/*"],
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "nba_headers", "enabled": true, "path": "rules/nba_headers.json" }
+    ]
+  }
+}
