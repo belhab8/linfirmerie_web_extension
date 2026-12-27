@@ -29,6 +29,7 @@ Première version publique.
 - Documentation : design, plan d'implémentation, `README.md`, `AGENTS.md`, ce changelog.
 
 ### Modifié
+- Nom : « L'Infirmerie — NBA » (au lieu de « basket US »), dans le manifest, la fiche du Store, la politique de confidentialité, les images et la doc.
 - La règle d'en-têtes Referer/Origin est posée dynamiquement par `background.js` et limitée aux requêtes de l'extension (`initiatorDomains`) : les autres sites qui appellent cdn/stats.nba.com ne sont plus touchés. `rules/nba_headers.json` supprimé, service worker en module.
 - Pied de panneau : « Projet personnel, à but non commercial et sans lien avec la NBA ». Direction artistique et `daily_dashboard.py` (projet précédent, référence) rangés dans `docs/references/`.
 - Relecture globale : le panneau suit à nouveau une date de nba.com déjà visitée et n'est plus déréglé par des clics rapides sur ◀ ▶ (`takeEcho`) ; minutes de stats.nba.com servies depuis le cache même périmées, rafraîchies en arrière-plan (`cachedSwr`) : plus de 10 s d'attente quand stats.nba.com est lent ; saison précédente rechargée tous les 30 jours au lieu d'être figée à vie.

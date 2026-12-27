@@ -1,4 +1,4 @@
-# L'Infirmerie // — basket US
+# L'Infirmerie // — NBA
 
 Extension Chrome pour la communauté NBA francophone : elle liste les matchs de la nuit et, pour chacun, les **joueurs absents qui comptent**, **sans jamais révéler de score**. Le but : choisir son replay le matin, sans se spoiler.
 

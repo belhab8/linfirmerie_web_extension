@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "L'Infirmerie — basket US",
+  "name": "L'Infirmerie — NBA",
   "version": "1.0.0",
   "description": "Les joueurs absents de chaque match, sans spoiler, pour choisir ton replay.",
   "minimum_chrome_version": "116",

@@ -1,10 +1,10 @@
-# Fiche Chrome Web Store — L'Infirmerie // basket US
+# Fiche Chrome Web Store — L'Infirmerie // NBA
 
 Textes prêts à coller dans le tableau de bord développeur du Chrome Web Store (langue : **français**).
 
 ## Fiche
 
-**Nom** (vient du manifest) : L'Infirmerie — basket US
+**Nom** (vient du manifest) : L'Infirmerie — NBA
 
 **Résumé** (vient du manifest, 132 caractères max) :
 > Les joueurs absents de chaque match, sans spoiler, pour choisir ton replay.
@@ -13,7 +13,7 @@ Textes prêts à coller dans le tableau de bord développeur du Chrome Web Store
 
 **Description détaillée** :
 
-> Tu regardes les matchs de basket US en replay le matin ? L'Infirmerie te montre, pour chaque match de la nuit, les joueurs qui étaient absents, sans jamais te dévoiler le score.
+> Tu regardes les matchs NBA en replay le matin ? L'Infirmerie te montre, pour chaque match de la nuit, les joueurs qui étaient absents, sans jamais te dévoiler le score.
 >
 > • Les absents de chaque match, groupés par équipe : ★ les cadres (plus de 27 minutes par match), puis la rotation (15 à 27 minutes). Les autres sont repliés dans « voir tous les absents ».
 > • La raison de l'absence : blessure (avec le détail), maladie, raison personnelle, suspension, G League, choix de l'entraîneur.
@@ -45,7 +45,7 @@ Les images se régénèrent depuis le mode démo : voir `dev/store/` (pages `cap
 ## Onglet « Pratiques de confidentialité »
 
 **Objectif unique** :
-> Afficher les joueurs absents des matchs de basket US de la veille ou du jour, sans spoiler, pour aider à choisir quel match regarder en replay.
+> Afficher les joueurs absents des matchs NBA de la veille ou du jour, sans spoiler, pour aider à choisir quel match regarder en replay.
 
 **Justification des autorisations** :
 

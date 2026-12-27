@@ -1,6 +1,6 @@
 # AGENTS.md — règles pour les agents IA et les contributeurs
 
-Extension Chrome « L'Infirmerie — basket US » (monogramme `I//`). Voir `README.md` pour le fonctionnement et les tests.
+Extension Chrome « L'Infirmerie — NBA » (monogramme `I//`). Voir `README.md` pour le fonctionnement et les tests.
 Le design (`docs/superpowers/specs/`) fait autorité. Le plan (`docs/superpowers/plans/`) en découle.
 
 ## Règles non négociables

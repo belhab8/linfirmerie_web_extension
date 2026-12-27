@@ -1,8 +1,8 @@
-# Politique de confidentialité — L'Infirmerie // basket US
+# Politique de confidentialité — L'Infirmerie // NBA
 
 *Dernière mise à jour : 27 décembre 2026*
 
-L'Infirmerie est une extension Chrome open source ([code source](https://github.com/belhab8/linfirmerie_web_extension)) qui affiche les joueurs absents des matchs de basket américain, sans spoiler.
+L'Infirmerie est une extension Chrome open source ([code source](https://github.com/belhab8/linfirmerie_web_extension)) qui affiche les joueurs absents des matchs NBA, sans spoiler.
 
 ## Données collectées
 
