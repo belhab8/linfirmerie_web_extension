@@ -39,6 +39,8 @@ Les tests tournent hors ligne sur des **données NBA réelles enregistrées** da
 
 ### Test manuel dans Chrome
 
+> **Jusqu'à l'étape 7**, la popup est une page provisoire (« En construction ») qui ne fait **aucun appel réseau**. C'est normal. Pour observer les appels NBA d'ici là, utiliser la page de capture (section suivante) : clic droit → Inspecter → onglet Réseau, puis « Capturer ».
+
 1. Après chaque modification du code, cliquer sur l'icône ⟳ de l'extension dans `chrome://extensions`. Fermer et rouvrir la popup ne suffit pas pour le manifest ni les règles.
 2. Ouvrir la popup, puis clic droit dans la popup → **Inspecter**. On obtient ainsi la console et l'onglet **Réseau** de la popup, utiles pour voir les appels à `cdn.nba.com` et `stats.nba.com` et leurs codes HTTP.
 3. Points à vérifier à chaque version :
