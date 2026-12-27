@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Vérification — sources et cache</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    td, th { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left; font-size: 14px; }
+    pre { background: #f4f4f4; padding: .8rem; font-size: 13px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Sources et cache (étape 6)</h1>
+  <p>« Lancer » appelle le vrai code de l'extension deux fois de suite. Le 2e passage doit être quasi instantané (cache).</p>
+  <button id="go">Lancer</button>
+  <button id="clear">Vider le cache</button>
+  <table>
+    <thead><tr><th>Appel</th><th>Passage 1</th><th>Passage 2</th><th>Résultat</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <h2>Contenu du cache</h2>
+  <pre id="cache">—</pre>
+  <script type="module" src="sources-check.js"></script>
+</body>
+</html>

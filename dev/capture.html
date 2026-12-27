@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Spike — capture des données NBA</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    td, th { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left; font-size: 14px; }
+    .ok { color: #137333; } .ko { color: #c5221f; }
+  </style>
+</head>
+<body>
+  <h1>Capture des données NBA</h1>
+  <p>Clique sur « Capturer », puis télécharge chaque fichier et dépose-le dans <code>tests/fixtures/</code>.</p>
+  <button id="go">Capturer</button>
+  <table>
+    <thead><tr><th>Fichier</th><th>URL</th><th>HTTP</th><th>Durée</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <script type="module" src="capture.js"></script>
+</body>
+</html>
