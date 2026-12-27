@@ -23,7 +23,7 @@ Si des utilisateurs normaux se font bloquer comme le développeur, l'approche «
 ## Fonctionnalités
 
 ### F4 — Autres indicateurs sans spoiler · L
-Repris de `docs/references/daily_dashboard.py` (projet précédent) :
+Repris du tableau de bord d'un projet précédent :
 - **Match serré** : écart < 11 pts à la fin du 3e QT ou < 6 pts en fin de match ;
 - **Choc au sommet** : deux équipes du top 10 au net rating (`stats.nba.com`, LeagueDashTeamStats Advanced) ;
 - **Grosse perf** : 40 pts ou triple-double.

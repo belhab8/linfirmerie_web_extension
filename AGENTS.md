@@ -1,7 +1,7 @@
 # AGENTS.md — règles pour les agents IA et les contributeurs
 
 Extension Chrome « L'Infirmerie » (monogramme `I//`). Voir `README.md` pour le fonctionnement et les tests.
-Le design (`docs/superpowers/specs/`) fait autorité. Le plan (`docs/superpowers/plans/`) en découle.
+Les documents de conception (`docs/superpowers/`, `docs/references/`) sont locaux et non versionnés (`.gitignore`). Quand ils sont présents, le design (`docs/superpowers/specs/`) fait autorité.
 
 ## Règles non négociables
 
@@ -12,7 +12,7 @@ Le design (`docs/superpowers/specs/`) fait autorité. Le plan (`docs/superpowers
 5. **Interface en français.** Identifiants de code en anglais.
 6. **Fuseau du navigateur**, jamais Paris en dur (la communauté inclut le Québec).
 7. **Pas de logo NBA.** Le nom est « L'Infirmerie » tout court ; « NBA » n'apparaît que dans les descriptions.
-8. **Direction artistique** : `docs/references/direction_artistique_ardoise.md` (dark mode monochrome Zinc, Poppins embarquée localement, bordures 1px, pas d'ombres, ambre `#F59E0B` uniquement pour l'étoile ★ des cadres). Variables CSS dans `panel/panel.css`, pas de Tailwind.
+8. **Direction artistique « L'Ardoise »** (dark mode monochrome Zinc, Poppins embarquée localement, bordures 1px, pas d'ombres, ambre `#F59E0B` uniquement pour l'étoile ★ des cadres). Variables CSS dans `panel/panel.css`, pas de Tailwind.
 9. **Ne jamais faire de `curl` ni de requêtes scriptées vers `cdn.nba.com` / `stats.nba.com` depuis le poste** : Akamai bloque l'IP (vécu le 27/12/2026). Tester avec le mode démo (`panel/panel.html?demo`) ou les pages `dev/` dans Chrome.
 
 ## Règles métier

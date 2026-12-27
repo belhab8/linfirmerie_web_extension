@@ -4,3 +4,5 @@ node_modules/
 .superpowers/
 _metadata/
 dist/
+docs/references/
+docs/superpowers/
