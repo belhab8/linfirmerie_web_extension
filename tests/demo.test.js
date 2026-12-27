@@ -25,7 +25,7 @@ test('démo: URLs servies depuis les fixtures', async () => {
   const [g1, g2, g3] = days[0].games;
   assert.equal((await get(boxscoreUrl(g1.gameId))).game.gameStatus, 3);
   assert.equal((await get(boxscoreUrl(g2.gameId))).game.gameStatus, 2);
-  await assert.rejects(get(boxscoreUrl(g3.gameId)), (e) => e instanceof HttpError && e.status === 403);
+  await assert.rejects(get(boxscoreUrl(g3.gameId)), (e) => e instanceof HttpError && e.status === 404); // pas 403 : ce serait un blocage
   assert.ok((await get(minutesUrl('2026-27'))).resultSets);
   assert.ok((await get(minutesUrl('2025-26'))).resultSets);
 });

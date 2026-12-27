@@ -65,6 +65,15 @@ export function dayAfterRefresh(days, now, prevDate, followDefault) {
   return i === -1 || i > max ? max : i;
 }
 
+/**
+ * Faut-il demander la feuille du match ? Non tant qu'il n'a pas commencé (elle n'existe pas encore,
+ * nba.com répond 403) ni s'il est reporté : le calendrier suffit pour « À venir » / « Reporté ».
+ */
+export function needsBoxscore(game, now) {
+  if (game.postponed) return false;
+  return game.status >= 2 || Date.parse(game.startUtc) <= now.getTime();
+}
+
 const dayFmt = new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
 
 /** "2026-12-26" -> "Matchs du sam. 26 déc." */

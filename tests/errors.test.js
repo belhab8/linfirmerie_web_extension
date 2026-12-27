@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadErrorInfo } from '../src/logic/errors.js';
+import { loadErrorInfo, boxErrorsNote } from '../src/logic/errors.js';
 
 const httpErr = (status) => Object.assign(new Error(`HTTP ${status}`), { name: 'HttpError', status });
 
@@ -18,4 +18,11 @@ test('loadErrorInfo: autre erreur (réseau, 5xx, délai) => message générique,
     assert.equal(info.text, 'Impossible de joindre les données NBA. Réessaie dans un instant.');
     assert.equal(info.retryMs, 2 * 60 * 1000);
   }
+});
+
+test('boxErrorsNote: un 403 sur une feuille de match => note de blocage ; autres erreurs => rien', () => {
+  assert.match(boxErrorsNote([httpErr(404), httpErr(403)]), /nba\.com bloque.*403/s);
+  assert.match(boxErrorsNote([httpErr(403)]), /15 min/);
+  assert.equal(boxErrorsNote([httpErr(500), new Error('timeout')]), null);
+  assert.equal(boxErrorsNote([]), null);
 });

@@ -17,7 +17,7 @@ Premiers tests de l'utilisateur concluants dans le vrai Chrome (27/12/2026, apr�
 ### B2 — Robustesse face au blocage Akamai · M
 Si des utilisateurs normaux se font bloquer comme le développeur, l'approche « tout dans l'extension » est fragile.
 - Mesurer : qui est bloqué, combien de temps, avec ou sans cookies.
-- Fait (1.0.0) : message dédié au 403 et réessai espacé (15 min).
+- Fait (1.0.0) : message dédié au 403 (calendrier et feuilles de match) et réessai espacé (15 min) ; 3 requêtes simultanées au plus, attente de fin de navigation, pas de requête avant le début d'un match, échecs mémorisés 10 min.
 - Options restantes : limiter encore les appels (cache plus long). En dernier recours, revenir aux approches B ou C du design (serveur qui précalcule, JSON statique).
 
 ## Fonctionnalités
