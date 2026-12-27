@@ -27,10 +27,10 @@ Textes prêts à coller dans le tableau de bord développeur du Chrome Web Store
 >
 > Projet personnel, non commercial, sans lien avec la NBA. Les données proviennent des pages publiques de nba.com et peuvent changer sans préavis.
 >
-> Code source et signalement de problèmes : https://github.com/belhab8/linfirmerie_web_extension
+> Code source et signalement de problèmes : https://github.com/belhab8/nba_injuries_extension
 
-**Site web** : https://github.com/belhab8/linfirmerie_web_extension
-**Assistance** : https://github.com/belhab8/linfirmerie_web_extension/issues
+**Site web** : https://github.com/belhab8/nba_injuries_extension
+**Assistance** : https://github.com/belhab8/nba_injuries_extension/issues
 
 ## Images
 
@@ -60,7 +60,7 @@ Les images se régénèrent depuis le mode démo : voir `dev/store/` (pages `cap
 **Utilisation des données** : ne cocher aucune catégorie de données collectées, puis certifier les trois engagements (pas de vente, pas d'usage sans rapport avec l'objectif unique, pas d'évaluation de solvabilité).
 
 **Politique de confidentialité (URL)** :
-https://github.com/belhab8/linfirmerie_web_extension/blob/main/docs/store/confidentialite.md
+https://github.com/belhab8/nba_injuries_extension/blob/main/docs/store/confidentialite.md
 
 ## Publication
 

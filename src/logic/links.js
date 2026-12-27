@@ -50,5 +50,5 @@ export function takeEcho(pending, url) {
   return pending.delete(url);
 }
 
-export const REPO_URL = 'https://github.com/belhab8/linfirmerie_web_extension';
+export const REPO_URL = 'https://github.com/belhab8/nba_injuries_extension';
 export const ISSUES_URL = `${REPO_URL}/issues`;

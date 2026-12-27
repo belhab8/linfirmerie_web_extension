@@ -30,4 +30,4 @@ Les requêtes vers nba.com sont soumises à la politique de confidentialité de 
 
 ## Contact
 
-Questions ou problèmes : [ouvrir une issue sur GitHub](https://github.com/belhab8/linfirmerie_web_extension/issues).
+Questions ou problèmes : [ouvrir une issue sur GitHub](https://github.com/belhab8/nba_injuries_extension/issues).
