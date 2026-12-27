@@ -1,5 +1,5 @@
 // Modèle de carte affichable : liste blanche stricte, aucun champ de score.
-// C'est le SEUL objet que la popup a le droit de rendre.
+// C'est le SEUL objet que le panneau a le droit de rendre.
 // Module pur (aucun appel chrome.*), testé sous Node.
 
 import { startTimeLabel } from './schedule.js';

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { demoFetchJson, DEMO_NOW } from '../popup/demo.js';
+import { demoFetchJson, DEMO_NOW } from '../panel/demo.js';
 import { SCHEDULE_URL, boxscoreUrl, minutesUrl, HttpError } from '../src/data/sources.js';
 import { parseSchedule, defaultDayIndex } from '../src/logic/schedule.js';
 

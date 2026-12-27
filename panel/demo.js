@@ -1,4 +1,4 @@
-// Mode démo : la popup ouverte avec ?demo lit les fixtures de tests/fixtures
+// Mode démo : le panneau ouvert avec ?demo lit les fixtures de tests/fixtures
 // au lieu du réseau NBA. Sert à tester l'affichage hors ligne ou quand la NBA
 // bloque l'IP. Aucun effet sur le fonctionnement normal.
 //

@@ -1,5 +1,5 @@
 // Outil de développement : affiche dans le terminal la carte de chaque match
-// (exactement ce que la popup aura le droit d'afficher), à partir des fixtures
+// (exactement ce que le panneau a le droit d'afficher), à partir des fixtures
 // ou d'un fichier boxscore donné.
 // Usage : npm run apercu [-- chemin/vers/boxscore.json ...]
 

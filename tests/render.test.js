@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { renderCard } from '../popup/render.js';
+import { renderCard } from '../panel/render.js';
 import { buildCard } from '../src/logic/card.js';
 import { parseSchedule } from '../src/logic/schedule.js';
 import { summarizeBox } from '../src/logic/absents.js';

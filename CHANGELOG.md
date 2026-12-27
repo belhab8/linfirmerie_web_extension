@@ -15,6 +15,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 - Documentation : design, plan d'implémentation, `README.md`, `AGENTS.md`, ce changelog.
 
 ### Modifié
+- **Panneau latéral** à la place de la popup : un clic sur l'icône ouvre le panneau (`side_panel` + `background.js`, Chrome 116 ou plus). Il reste ouvert pendant la navigation, et sa mise en page s'adapte à la largeur choisie. Dossier `popup/` renommé `panel/`, mode démo sur `panel/panel.html?demo`.
 - Absents **groupés par équipe** dans chaque carte (extérieur d'abord), avec les cadres puis la rotation. « Voir tous les absents » est trié par équipe. Le mode démo réattribue les équipes du faux match en cours.
 - Logo : **I à empattements** (barres haute et basse) dessiné géométriquement, et `//` en blanc à la même hauteur.
 - Projet renommé **L'Infirmerie** (monogramme `I//`, marque « L'Infirmerie // » dans la popup).

@@ -1,4 +1,4 @@
-// Orchestration de la popup : calendrier → jour → boxscores → cartes.
+// Orchestration du panneau latéral : calendrier → jour → boxscores → cartes.
 // Normal : réseau NBA + chrome.storage.local. Démo (?demo) : fixtures locales.
 
 import { fetchJson, getSchedule, getBoxInfo, getMinutesIndex } from '../src/data/sources.js';
