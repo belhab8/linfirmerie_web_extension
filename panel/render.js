@@ -27,7 +27,10 @@ function absentItem(doc, a, tier, withTeam) {
 
 /** Lien vers le replay sur nba.com. Le clic est géré par panel.js (data-url). */
 function openLink(doc, card) {
-  const a = el(doc, 'a', 'open-game', 'Ouvrir le match ↗');
+  const a = el(doc, 'a', 'open-game');
+  const icon = el(doc, 'span', 'icon icon-tv');
+  icon.setAttribute('aria-hidden', 'true');
+  a.append(icon, 'Regarder le match');
   const url = gameUrl(card);
   a.setAttribute('href', url);
   a.setAttribute('data-url', url);

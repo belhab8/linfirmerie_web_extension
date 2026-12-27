@@ -5,6 +5,9 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 ## [Non publié]
 
 ### Ajouté
+- **Calendrier** : bouton 📅 à gauche des flèches, sélecteur de date natif borné aux jours disponibles ; une date sans match mène au prochain jour avec des matchs (`dayIndexFor`).
+- **Alignement sur nba.com** : ouvert depuis `nba.com/games?date=…`, le panneau affiche cette date ; il suit aussi les changements de date faits sur nba.com dans l'onglet actif (`dateFromGamesUrl`).
+- Icône TV devant le lien, renommé « Regarder le match ».
 - **Ouvrir le match** (backlog F1) : lien vers le replay nba.com sur chaque carte, avec un avertissement score en info-bulle et une astuce « Hide scores » en pied de panneau. Fonctions pures dans `src/logic/links.js`.
 - **Synchro nba.com** (backlog F2) : ◀ ▶ fait changer de date l'onglet `nba.com/games` ouvert. Nouvelle permission d'hôte `https://www.nba.com/*`.
 - **Étape 7 — Popup** (`popup/`) : popup 360 px selon la direction artistique « L'Ardoise // » (dark mode monochrome Zinc, Poppins embarquée, bordures 1px, étoile ambre pour les cadres). Navigation ◀ ▶ par journée (jusqu'aux matchs de ce soir), badges « En cours » / « À venir » / « Reporté », absents repliables, notes « Pondération indisponible », message d'erreur avec bouton « Réessayer ». Rendu sans `innerHTML`. Icônes `A//`. **Mode démo** `popup.html?demo` sur les fixtures.
@@ -18,6 +21,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 - Documentation : design, plan d'implémentation, `README.md`, `AGENTS.md`, ce changelog.
 
 ### Modifié
+- **Minimum de 10 matchs** pour qu'une moyenne de minutes compte, sur la saison courante comme sur la précédente. En dessous sur les deux saisons : pas de moyenne, donc rotation (avant : repli sur la saison courante dès 1 match).
 - « // » de l'en-tête en blanc, comme le logo (backlog Q1).
 - **Panneau latéral** à la place de la popup : un clic sur l'icône ouvre le panneau (`side_panel` + `background.js`, Chrome 116 ou plus). Il reste ouvert pendant la navigation, et sa mise en page s'adapte à la largeur choisie. Dossier `popup/` renommé `panel/`, mode démo sur `panel/panel.html?demo`.
 - Absents **groupés par équipe** dans chaque carte (extérieur d'abord), avec les cadres puis la rotation. « Voir tous les absents » est trié par équipe. Le mode démo réattribue les équipes du faux match en cours.

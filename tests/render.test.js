@@ -139,11 +139,13 @@ test('tous les absents: triés par équipe (extérieur d\'abord) avec étiquette
   assert.deepEqual(details.byClass('team').map((n) => n.textContent), ['BOS', 'BOS', 'NYK', 'NYK']);
 });
 
-test('lien « Ouvrir le match » vers le replay nba.com, avec avertissement score', () => {
+test('lien « Regarder le match » vers le replay nba.com, avec icône TV et avertissement score', () => {
   const [link] = renderCard(doc, emptyCard({})).byClass('open-game');
   assert.equal(link.tagName, 'A');
   assert.equal(link.attrs.href, 'https://www.nba.com/game/bos-vs-nyk-1?watchFullGame');
-  assert.match(link.textContent, /Ouvrir le match/);
+  assert.match(link.textContent, /Regarder le match/);
+  assert.equal(link.byClass('icon-tv').length, 1);
+  assert.equal(link.byClass('icon-tv')[0].attrs['aria-hidden'], 'true');
   assert.match(link.attrs.title, /score/);
   assert.equal(link.attrs['data-url'], link.attrs.href);
 });

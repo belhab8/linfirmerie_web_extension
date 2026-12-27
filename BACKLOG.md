@@ -52,3 +52,4 @@ Pour ceux qui regardent en direct : statuts Out / Doubtful / Questionable / Prob
 - **Q1** — « // » de l'en-tête en blanc (27/12/2026).
 - **F1** — Lien « Ouvrir le match » (27/12/2026). Reste à vérifier dans Chrome : `?watchFullGame` lance-t-il bien le replay ? Que montre la page avant la vidéo ?
 - **F2** — Synchro de l'onglet nba.com/games avec ◀ ▶ (27/12/2026). Reste à vérifier : la date `?date=` de nba.com est-elle bien la date US ?
+- Synchro inverse (le panneau suit la date de nba.com/games), calendrier, icône TV, minimum de 10 matchs (27/12/2026). Reste à vérifier dans Chrome : `tabs.onUpdated` voit-il les changements de date faits dans la page nba.com (navigation sans rechargement) ?

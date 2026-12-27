@@ -54,10 +54,16 @@ test('début de saison: stats courantes vides => précédente', () => {
   assert.equal(tierFor(6, idx([], [{ playerId: 6, gp: 70, min: 2100 }])), 'cadre');
 });
 
-test('rookie peu de matchs, pas de saison précédente => saison courante', () => {
-  const i = idx([{ playerId: 7, gp: 5, min: 20 }]);
-  assert.equal(mpgFor(7, i), 4);
-  assert.equal(tierFor(7, i), 'masque');
+test('< 10 matchs sur les 2 saisons => pas de MPG, donc rotation', () => {
+  const i = idx([{ playerId: 7, gp: 5, min: 20 }], [{ playerId: 7, gp: 9, min: 300 }]);
+  assert.equal(mpgFor(7, i), null);
+  assert.equal(tierFor(7, i), 'rotation');
+});
+
+test('saison précédente prise seulement avec >= 10 matchs', () => {
+  const i = idx([{ playerId: 10, gp: 3, min: 30 }], [{ playerId: 10, gp: 10, min: 100 }]);
+  assert.equal(mpgFor(10, i), 10);
+  assert.equal(tierFor(10, i), 'masque');
 });
 
 test('aucune minute sur 2 saisons => rotation', () => {

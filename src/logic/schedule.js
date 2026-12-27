@@ -43,6 +43,11 @@ export function defaultDayIndex(days, now) {
   return idx;
 }
 
+/** Index du jour `date` ("YYYY-MM-DD"), sinon du prochain jour avec des matchs ; -1 si aucun. */
+export function dayIndexFor(days, date) {
+  return days.findIndex((d) => d.date >= date);
+}
+
 const dayFmt = new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
 
 /** "2026-12-26" -> "Matchs du sam. 26 déc." */

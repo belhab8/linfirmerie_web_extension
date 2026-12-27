@@ -9,6 +9,10 @@
   <header class="top">
     <div class="brand">L'Infirmerie <span class="slash">//</span></div>
     <nav class="daynav" aria-label="Changer de jour">
+      <span class="datepick">
+        <button id="cal" class="ghost" type="button" aria-label="Choisir une date" title="Choisir une date"><span class="icon icon-cal" aria-hidden="true"></span></button>
+        <input id="date" type="date" tabindex="-1" aria-hidden="true">
+      </span>
       <button id="prev" class="ghost" type="button" aria-label="Jour précédent">◀</button>
       <span id="day" class="day">—</span>
       <button id="next" class="ghost" type="button" aria-label="Jour suivant">▶</button>

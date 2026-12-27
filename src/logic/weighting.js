@@ -7,7 +7,7 @@
 
 const CADRE_ABOVE = 27; // > 27 MPG
 const ROTATION_FROM = 15; // >= 15 MPG
-const MIN_GAMES_CURRENT = 10;
+const MIN_GAMES = 10; // en dessous, la moyenne d'une saison n'est pas prise en compte
 
 const seasonLabel = (start) => `${start}-${String((start + 1) % 100).padStart(2, '0')}`;
 
@@ -36,13 +36,11 @@ export function buildMinutesIndex(currentRows, previousRows) {
   return { current: toMap(currentRows), previous: toMap(previousRows) };
 }
 
-/** Repli : courante (>= 10 matchs) -> précédente -> courante (> 0 match) -> null. */
+/** Repli : courante (>= 10 matchs) -> précédente (>= 10 matchs) -> null (donc rotation). */
 export function mpgFor(playerId, index) {
-  const cur = index.current.get(playerId);
-  const prev = index.previous.get(playerId);
-  if (cur && cur.gp >= MIN_GAMES_CURRENT) return cur.min / cur.gp;
-  if (prev && prev.gp > 0) return prev.min / prev.gp;
-  if (cur && cur.gp > 0) return cur.min / cur.gp;
+  for (const row of [index.current.get(playerId), index.previous.get(playerId)]) {
+    if (row && row.gp >= MIN_GAMES) return row.min / row.gp;
+  }
   return null;
 }
 

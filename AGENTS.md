@@ -18,7 +18,7 @@ Le design (`docs/superpowers/specs/`) fait autorité. Le plan (`docs/superpowers
 ## Règles métier
 
 - Paliers (fixés par l'utilisateur) : cadre si MPG > 27, rotation si 15 ≤ MPG ≤ 27 ou aucune minute sur 2 saisons, masqué si MPG < 15 (relevés le 27/12/2026 : trop de monde par match avec 10/25). Constantes dans `src/logic/weighting.js`.
-- Saison de référence : la courante si le joueur a ≥ 10 matchs joués, sinon la précédente, sinon la courante si > 0 match.
+- Saison de référence : la courante si le joueur y a ≥ 10 matchs joués, sinon la précédente si ≥ 10 matchs ; sinon pas de MPG → rotation (fixé par l'utilisateur le 27/12/2026 : une moyenne sur moins de 10 matchs n'est pas prise en compte).
 - Absents :
   - match terminé : `played === "0"` ;
   - match en cours ou à venir : `status === "INACTIVE"` ou `notPlayingReason` renseignée (un remplaçant pas encore entré a aussi `played === "0"`).

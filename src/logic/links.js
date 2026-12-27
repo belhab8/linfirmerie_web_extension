@@ -34,3 +34,10 @@ export function pickGamesTab(tabs) {
   const games = tabs.filter((t) => isGamesListUrl(t.url));
   return games.find((t) => t.active) ?? games[0] ?? null;
 }
+
+/** Date ("YYYY-MM-DD") ouverte sur nba.com/games?date=…, sinon null. */
+export function dateFromGamesUrl(url) {
+  if (!isGamesListUrl(url)) return null;
+  const date = new URL(url).searchParams.get('date');
+  return /^\d{4}-\d{2}-\d{2}$/.test(date ?? '') ? date : null;
+}

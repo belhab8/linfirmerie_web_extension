@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { gameUrl, gamesDayUrl, isGamesListUrl, pickGamesTab } from '../src/logic/links.js';
+import { gameUrl, gamesDayUrl, isGamesListUrl, pickGamesTab, dateFromGamesUrl } from '../src/logic/links.js';
 
 const card = { gameId: '0022600010', away: { tricode: 'SAS', name: 'x' }, home: { tricode: 'NYK', name: 'y' } };
 
@@ -30,4 +30,13 @@ test('pickGamesTab: onglet actif prioritaire, sinon le premier, sinon null', () 
   assert.equal(pickGamesTab([a, other]).id, 1);
   assert.equal(pickGamesTab([other]), null);
   assert.equal(pickGamesTab([]), null);
+});
+
+test('dateFromGamesUrl: date ouverte sur nba.com/games, sinon null', () => {
+  assert.equal(dateFromGamesUrl('https://www.nba.com/games?date=2026-12-25'), '2026-12-25');
+  assert.equal(dateFromGamesUrl('https://www.nba.com/games/?date=2026-12-25&x=1'), '2026-12-25');
+  assert.equal(dateFromGamesUrl('https://www.nba.com/games'), null);
+  assert.equal(dateFromGamesUrl('https://www.nba.com/games?date=demain'), null);
+  assert.equal(dateFromGamesUrl('https://www.nba.com/game/sas-vs-nyk-0022600010?date=2026-12-25'), null);
+  assert.equal(dateFromGamesUrl(undefined), null);
 });

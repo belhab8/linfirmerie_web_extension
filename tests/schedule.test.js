@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parseSchedule, defaultDayIndex, dayLabel, startTimeLabel } from '../src/logic/schedule.js';
+import { parseSchedule, defaultDayIndex, dayLabel, startTimeLabel, dayIndexFor } from '../src/logic/schedule.js';
 
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/schedule.json', import.meta.url)));
 
@@ -71,3 +71,12 @@ test('startTimeLabel: fuseau du navigateur', () => {
 });
 
 test('dayLabel', () => assert.equal(dayLabel('2026-12-26'), 'Matchs du sam. 26 déc.'));
+
+test('dayIndexFor: jour exact, sinon le prochain jour avec des matchs, sinon -1', () => {
+  const days = [{ date: '2026-12-25', games: [] }, { date: '2026-12-26', games: [] }, { date: '2026-12-28', games: [] }];
+  assert.equal(dayIndexFor(days, '2026-12-26'), 1);
+  assert.equal(dayIndexFor(days, '2026-12-27'), 2);
+  assert.equal(dayIndexFor(days, '2026-12-01'), 0);
+  assert.equal(dayIndexFor(days, '2026-12-29'), -1);
+  assert.equal(dayIndexFor([], '2026-12-26'), -1);
+});

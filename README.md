@@ -6,17 +6,20 @@ Extension Chrome pour la communauté NBA francophone : elle liste les matchs de 
 
 ## Fonctionnement
 
-- **Matchs du jour** : calendrier de la saison NBA (`cdn.nba.com`). Par défaut, c'est la dernière journée commencée ; des flèches ◀ ▶ permettent de changer de jour.
+- **Matchs du jour** : calendrier de la saison NBA (`cdn.nba.com`). Par défaut, c'est la dernière journée commencée ; si le panneau s'ouvre sur un onglet `nba.com/games?date=…`, il prend cette date. Le calendrier 📅 et les flèches ◀ ▶ permettent de changer de jour (une date sans match mène au prochain jour avec des matchs).
 - **Absents** : boxscore de chaque match (`cdn.nba.com`).
   - Match terminé : les joueurs qui n'ont pas joué.
   - Match en cours ou à venir : les joueurs déclarés inactifs.
 - **Pondération** : minutes par match (`stats.nba.com`).
   - ★ **cadre** : plus de 27 min.
-  - **rotation** : de 15 à 27 min, ou aucune minute sur deux saisons.
+  - **rotation** : de 15 à 27 min, ou moins de 10 matchs joués sur chacune des deux saisons (pas de moyenne fiable).
+  - Moyenne prise sur la saison en cours si le joueur y a joué au moins 10 matchs, sinon sur la précédente (au moins 10 matchs aussi).
   - **masqué** : moins de 15 min, affiché seulement en dépliant « voir tous les absents ».
 - **Affichage par équipe** : dans chaque carte, un bloc par équipe (l'équipe à l'extérieur d'abord), avec les cadres puis la rotation, triés par minutes. Une équipe sans absent notable affiche « Aucun absent majeur ». « Voir tous les absents » liste les masqués, triés par équipe.
-- **Ouvrir le match** : chaque carte (sauf match reporté) a un lien vers le replay sur nba.com (`/game/{ext}-vs-{dom}-{gameId}?watchFullGame`), ouvert dans l'onglet courant, à côté du panneau. ⚠️ La page nba.com peut afficher le score : active **« Hide scores »** sur nba.com/games.
-- **Synchro nba.com** : quand on change de jour avec ◀ ▶, l'onglet `nba.com/games` ouvert dans la fenêtre (l'actif en priorité) passe à la même date. Aucun onglet n'est ouvert si aucun n'existe.
+- **Regarder le match** (icône TV) : chaque carte (sauf match reporté) a un lien vers le replay sur nba.com (`/game/{ext}-vs-{dom}-{gameId}?watchFullGame`), ouvert dans l'onglet courant, à côté du panneau. ⚠️ La page nba.com peut afficher le score : active **« Hide scores »** sur nba.com/games.
+- **Synchro nba.com**, dans les deux sens :
+  - quand on change de jour avec ◀ ▶ ou le calendrier, l'onglet `nba.com/games` ouvert dans la fenêtre (l'actif en priorité) passe à la même date. Aucun onglet n'est ouvert si aucun n'existe ;
+  - à l'ouverture du panneau, et quand on change de date sur nba.com/games dans l'onglet actif, le panneau suit cette date.
 - **Zéro spoiler** : seuls les équipes, l'heure, l'état (« En cours », « À venir », « Reporté ») et les absents sont affichés. Jamais de score, de quart-temps, de leaders ni de bilan.
 
 Tout tourne dans l'extension : pas de serveur, pas de compte. Les sources NBA ne sont pas officielles et peuvent changer sans préavis.
@@ -58,9 +61,11 @@ Affiche la **carte** de chaque match (équipes, heure dans ton fuseau, état, ab
    - aucun score ni chiffre de match visible (seules les heures et le compteur « voir tous les absents (n) ») ;
    - les heures sont dans ton fuseau ;
    - la journée par défaut est la nuit passée ; ◀ remonte les jours, ▶ va jusqu'aux matchs de ce soir ;
+   - le bouton calendrier ouvre un sélecteur de date ; une date sans match affiche le prochain jour avec des matchs ;
+   - ouvert depuis `nba.com/games?date=2026-12-20`, le panneau affiche directement le 20 ; changer de date sur nba.com fait suivre le panneau ;
    - les absents sont groupés par équipe (extérieur d'abord) ; « voir tous les absents » se déplie, trié par équipe ;
    - le panneau reste lisible quand on change sa largeur ;
-   - « Ouvrir le match ↗ » remplace l'onglet courant par la page du match sur nba.com (en mode démo : nouvel onglet) ;
+   - « 📺 Regarder le match » remplace l'onglet courant par la page du match sur nba.com (en mode démo : nouvel onglet) ;
    - avec un onglet `nba.com/games` ouvert, ◀ ▶ le fait changer de date ;
    - Wi-Fi coupé et cache vidé : message « Impossible de joindre les données NBA » + bouton **Réessayer** ;
    - si possible un soir : un match en cours affiche le badge « En cours » et seulement les inactifs déclarés.

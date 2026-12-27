@@ -21,6 +21,7 @@
 }
 
 * { box-sizing: border-box; }
+html { color-scheme: dark; } /* sélecteur de date natif en sombre */
 
 html, body {
   margin: 0;
@@ -47,6 +48,16 @@ main { flex: 1; }
 .brand { font-weight: 700; font-size: 16px; letter-spacing: -0.025em; white-space: nowrap; }
 .slash { color: var(--text-primary); }
 .daynav { display: flex; align-items: center; gap: 6px; }
+.datepick { position: relative; display: inline-flex; }
+/* Le champ date reste rendu (showPicker l'exige) mais invisible sous le bouton. */
+#date { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; border: 0; padding: 0; }
+.icon {
+  display: inline-block; width: 14px; height: 14px; vertical-align: -2px;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+}
+.icon-cal { --icon: url('../icons/calendar.svg'); }
+.icon-tv { --icon: url('../icons/tv.svg'); width: 13px; height: 13px; margin-right: 5px; }
 .day { font-size: 12px; font-weight: 500; color: var(--text-secondary); white-space: nowrap; }
 
 .ghost {
@@ -106,7 +117,7 @@ main { flex: 1; }
 .badge-live { color: var(--bg-primary); background: var(--text-primary); border-color: var(--text-primary); }
 .teams { margin: 0; font-size: 12px; color: var(--text-muted); }
 .open-game {
-  display: inline-block;
+  display: inline-flex; align-items: center;
   margin: 2px 0 6px;
   font-size: 12px; font-weight: 500;
   color: var(--text-secondary);

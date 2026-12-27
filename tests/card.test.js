@@ -41,8 +41,9 @@ test('carte du match terminé réel', () => {
   assert.equal(c.startTime, '18:00'); // 17:00Z le 25 déc. à Paris
   assert.equal(c.absentsAvailable, true);
   assert.deepEqual(c.absents.cadre.map((a) => a.name), ['D. Fox', 'L. Shamet']); // tri MPG décroissant
-  assert.deepEqual(c.absents.rotation.map((a) => a.name), ['K. Johnson', 'M. McBride', 'J. Quaintance']);
-  assert.equal(c.absents.masque.length, 10);
+  // M. Brown, J. Akins, T. Nickel : < 10 matchs sur 2 saisons => pas de MPG => rotation, en fin de liste (ordre du boxscore)
+  assert.deepEqual(c.absents.rotation.map((a) => a.name), ['K. Johnson', 'M. McBride', 'M. Brown', 'J. Quaintance', 'J. Akins', 'T. Nickel']);
+  assert.equal(c.absents.masque.length, 7);
 });
 
 test('état pris du boxscore plutôt que du calendrier', () => {
