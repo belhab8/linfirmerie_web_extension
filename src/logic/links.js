@@ -41,3 +41,11 @@ export function dateFromGamesUrl(url) {
   const date = new URL(url).searchParams.get('date');
   return /^\d{4}-\d{2}-\d{2}$/.test(date ?? '') ? date : null;
 }
+
+/**
+ * Écho d'une synchro : vrai (et retiré) si `url` a été posée par le panneau lui-même.
+ * Chaque URL n'est ignorée qu'une fois, pour suivre ensuite une vraie navigation vers elle.
+ */
+export function takeEcho(pending, url) {
+  return pending.delete(url);
+}

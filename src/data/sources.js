@@ -2,7 +2,7 @@
 // Les dépendances (stockage, fetch, horloge) sont injectées pour les tests :
 // deps = {area, fetchJson, now}. En production : chrome.storage.local, fetchJson, new Date().
 
-import { cached } from './cache.js';
+import { cached, cachedSwr } from './cache.js';
 import { parseSchedule } from '../logic/schedule.js';
 import { seasonFor, previousSeason, parseMinutesRows, buildMinutesIndex } from '../logic/weighting.js';
 import { summarizeBox } from '../logic/absents.js';
@@ -10,6 +10,9 @@ import { summarizeBox } from '../logic/absents.js';
 const HOUR = 3600 * 1000;
 const SCHEDULE_TTL = 6 * HOUR;
 const MINUTES_TTL = 7 * 24 * HOUR;
+// Saison précédente : la clé était rafraîchie chaque semaine quand c'était la courante ;
+// on la recharge encore tous les 30 jours pour ne pas figer un instantané de mi-saison.
+const PREVIOUS_MINUTES_TTL = 30 * 24 * HOUR;
 
 export const SCHEDULE_URL = 'https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json';
 export const boxscoreUrl = (gameId) => `https://cdn.nba.com/static/json/liveData/boxscore/boxscore_${gameId}.json`;
@@ -77,8 +80,9 @@ export async function getMinutesIndex({ area, fetchJson: get, now }) {
   const rows = (s) => async () => parseMinutesRows(await get(minutesUrl(s)));
   try {
     const [current, previous] = await Promise.all([
-      cached(area, `minutes:${season}`, MINUTES_TTL, now, rows(season)),
-      cached(area, `minutes:${prev}`, Infinity, now, rows(prev)),
+      // stats.nba.com est souvent lent : des minutes périmées valent mieux que 10 s d'attente.
+      cachedSwr(area, `minutes:${season}`, MINUTES_TTL, now, rows(season)),
+      cachedSwr(area, `minutes:${prev}`, PREVIOUS_MINUTES_TTL, now, rows(prev)),
     ]);
     return { ok: true, index: buildMinutesIndex(current, previous) };
   } catch {

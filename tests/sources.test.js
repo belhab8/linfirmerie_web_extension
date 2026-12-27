@@ -1,11 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { cached } from '../src/data/cache.js';
+import { cached, cachedSwr } from '../src/data/cache.js';
 import {
   HttpError, fetchJson, SCHEDULE_URL, boxscoreUrl, minutesUrl, getSchedule, getBoxInfo, getMinutesIndex,
 } from '../src/data/sources.js';
 
+import { parseMinutesRows } from '../src/logic/weighting.js';
 const load = (f) => JSON.parse(readFileSync(new URL(`./fixtures/${f}`, import.meta.url)));
 const finalFixture = load('boxscore_final.json');
 const liveFixture = load('boxscore_live.json');
@@ -130,3 +131,52 @@ test('getMinutesIndex: stats injoignable => ok:false, index vide', async () => {
   assert.equal(r.index.current.size, 0);
   assert.equal(r.index.previous.size, 0);
 });
+
+const DAY = 24 * HOUR;
+const never = () => new Promise(() => {});
+const tick = () => new Promise((r) => setTimeout(r, 0));
+
+test('cachedSwr: valeur périmée rendue tout de suite, rafraîchie en arrière-plan', async () => {
+  const area = memoryArea();
+  area.data.k = { at: NOW.getTime() - 2 * HOUR, value: 'vieux' };
+  let called = 0;
+  assert.equal(await cachedSwr(area, 'k', HOUR, NOW, () => { called++; return never(); }), 'vieux');
+  assert.equal(called, 1);
+  await cachedSwr(area, 'k', HOUR, NOW, async () => 'neuf');
+  await tick();
+  assert.deepEqual(area.data.k, { at: NOW.getTime(), value: 'neuf' });
+});
+
+test('cachedSwr: échec du rafraîchissement silencieux, valeur fraîche sans appel, rien en cache => attente', async () => {
+  const area = memoryArea();
+  area.data.k = { at: NOW.getTime() - 2 * HOUR, value: 'vieux' };
+  assert.equal(await cachedSwr(area, 'k', HOUR, NOW, async () => { throw new Error('x'); }), 'vieux');
+  await tick();
+  assert.equal(area.data.k.value, 'vieux');
+  area.data.f = { at: NOW.getTime(), value: 'frais' };
+  assert.equal(await cachedSwr(area, 'f', HOUR, NOW, () => assert.fail('pas d\'appel')), 'frais');
+  assert.equal(await cachedSwr(area, 'vide', HOUR, NOW, async () => 'chargé'), 'chargé');
+});
+
+test('getMinutesIndex: stats lent mais minutes en cache (périmées) => pas d\'attente', { timeout: 1000 }, async () => {
+  const d = deps({});
+  d.fetchJson = never;
+  const rows = parseMinutesRowsFixture('minutes_current.json');
+  d.area.data['minutes:2026-27'] = { at: NOW.getTime() - 8 * DAY, value: rows };
+  d.area.data['minutes:2025-26'] = { at: NOW.getTime() - 8 * DAY, value: rows };
+  const r = await getMinutesIndex(d);
+  assert.equal(r.ok, true);
+  assert.ok(r.index.current.size > 300);
+});
+
+test('getMinutesIndex: saison précédente pas figée à vie (rechargée après 30 jours)', async () => {
+  const d = deps({ [minutesUrl('2025-26')]: load('minutes_previous.json') });
+  d.area.data['minutes:2026-27'] = { at: NOW.getTime(), value: [] };
+  d.area.data['minutes:2025-26'] = { at: NOW.getTime() - 31 * DAY, value: [] };
+  await getMinutesIndex(d);
+  await tick();
+  assert.ok(d.area.data['minutes:2025-26'].value.length > 300);
+  assert.equal(d.area.data['minutes:2025-26'].at, NOW.getTime());
+});
+
+function parseMinutesRowsFixture(f) { return parseMinutesRows(load(f)); }

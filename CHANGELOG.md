@@ -22,6 +22,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 - Documentation : design, plan d'implémentation, `README.md`, `AGENTS.md`, ce changelog.
 
 ### Modifié
+- Relecture globale : le panneau suit à nouveau une date de nba.com déjà visitée et n'est plus déréglé par des clics rapides sur ◀ ▶ (`takeEcho`) ; minutes de stats.nba.com servies depuis le cache même périmées, rafraîchies en arrière-plan (`cachedSwr`) : plus de 10 s d'attente quand stats.nba.com est lent ; saison précédente rechargée tous les 30 jours au lieu d'être figée à vie.
 - **Minimum de 10 matchs** pour qu'une moyenne de minutes compte, sur la saison courante comme sur la précédente. En dessous sur les deux saisons, ou sans aucune minute : **masqué** (avant : rotation). Si la pondération est indisponible, tout reste en rotation.
 - « // » de l'en-tête en blanc, comme le logo (backlog Q1).
 - **Panneau latéral** à la place de la popup : un clic sur l'icône ouvre le panneau (`side_panel` + `background.js`, Chrome 116 ou plus). Il reste ouvert pendant la navigation, et sa mise en page s'adapte à la largeur choisie. Dossier `popup/` renommé `panel/`, mode démo sur `panel/panel.html?demo`.

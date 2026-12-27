@@ -23,3 +23,19 @@ export async function cached(area, key, ttlMs, now, loader) {
     throw err;
   }
 }
+
+/**
+ * Comme `cached`, mais une valeur périmée est rendue tout de suite et rafraîchie en
+ * arrière-plan (échec du rafraîchissement ignoré). Sans valeur en cache, on attend le chargement.
+ */
+export async function cachedSwr(area, key, ttlMs, now, loader) {
+  const entry = (await area.get(key))[key];
+  if (!entry) return cached(area, key, ttlMs, now, loader);
+  if (now.getTime() - entry.at >= ttlMs) {
+    Promise.resolve()
+      .then(loader)
+      .then((value) => area.set({ [key]: { at: now.getTime(), value } }))
+      .catch(() => {});
+  }
+  return entry.value;
+}

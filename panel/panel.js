@@ -6,7 +6,7 @@ import { defaultDayIndex, dayIndexFor, dayLabel } from '../src/logic/schedule.js
 import { buildCard } from '../src/logic/card.js';
 import { renderCard } from './render.js';
 import { loadDemoDeps } from './demo.js';
-import { gamesDayUrl, pickGamesTab, dateFromGamesUrl } from '../src/logic/links.js';
+import { gamesDayUrl, pickGamesTab, dateFromGamesUrl, takeEcho } from '../src/logic/links.js';
 
 const $ = (id) => document.getElementById(id);
 const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -18,7 +18,7 @@ let minutes;
 let current = -1;
 let maxIndex = -1;
 let renderToken = 0;
-let lastSyncedUrl = null; // URL posée par syncNbaTab, à ne pas reprendre comme un choix de l'utilisateur
+const pendingSync = new Set(); // URLs posées par syncNbaTab : leur écho onUpdated est ignoré une fois
 
 function message(text, withRetry = false) {
   const box = document.createElement('div');
@@ -118,8 +118,8 @@ async function syncNbaTab(date) {
     const tab = pickGamesTab(tabs);
     const url = gamesDayUrl(date);
     if (tab && tab.url !== url) {
-      lastSyncedUrl = url;
-      await chrome.tabs.update(tab.id, { url });
+      pendingSync.add(url);
+      await chrome.tabs.update(tab.id, { url }).catch((err) => { pendingSync.delete(url); throw err; });
     }
   } catch (err) {
     console.warn('Synchro nba.com impossible', err);
@@ -149,7 +149,7 @@ $('date').addEventListener('change', (e) => {
 if (!isDemo) {
   chrome.tabs.onUpdated.addListener((tabId, info, tab) => {
     if (!info.url || !tab.active || current < 0) return;
-    if (info.url === lastSyncedUrl) return;
+    if (takeEcho(pendingSync, info.url)) return;
     const date = dateFromGamesUrl(info.url);
     if (!date) return;
     const i = indexForDate(date);

@@ -47,6 +47,18 @@ Pour ceux qui regardent en direct : statuts Out / Doubtful / Questionable / Prob
 
 - **Q2** — Rafraîchir les fixtures de test en début de saison 2027-28 : les tests dépendent de valeurs précises des fichiers actuels. · S
 
+## Relecture globale du 27/12/2026 : points mineurs reportés
+
+- **R1** — La règle d'en-têtes (DNR) s'applique aussi aux requêtes d'autres sites vers cdn/stats.nba.com (Origin réécrit → CORS cassé chez eux). À restreindre à l'extension avant la publication (règle de session `tabIds: [TAB_ID_NONE]` ou `initiatorDomains`), à vérifier dans Chrome.
+- **R2** — `tabs.onUpdated` ne vérifie pas la fenêtre : avec deux fenêtres, une date changée dans l'autre fait bouger le panneau.
+- **R3** — Accessibilité : le lien « Regarder le match » et des éléments bloc sont dans `<summary>` (HTML invalide, lien parfois inaccessible aux lecteurs d'écran). Sortir le lien du résumé.
+- **R4** — Carte dépliable sans contenu (à venir sans données, absents indisponibles) ; match à venir avec seulement des masqués : pas de décompte ni de chevron.
+- **R5** — Le cache des boxscores grandit sans limite (~2 Mo par saison, quota 10 Mo) : purger les `box:*` des saisons anciennes ou isoler les échecs d'écriture.
+- **R6** — Panneau laissé ouvert la nuit : la journée par défaut et le calendrier ne se rafraîchissent pas (relancer `init` au retour si > 1 h).
+- **R7** — `aria-live` sur toute la liste : annonce de toutes les cartes à chaque changement de jour ; préférer une petite zone de statut.
+- **R8** — Report tardif d'un match : jusqu'à 6 h de retard (TTL du calendrier).
+- **R9** — Aucun test sur `panel/panel.js` (ordre d'`init`, alignement, bornage, échos) ; pas de test « seule la saison précédente échoue » (aujourd'hui tout ou rien).
+
 ## Fait
 
 - **Q1** — « // » de l'en-tête en blanc (27/12/2026).
