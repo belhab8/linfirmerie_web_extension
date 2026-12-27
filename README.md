@@ -105,6 +105,8 @@ Les sources NBA refusent les requêtes faites **hors navigateur** (`curl` reçoi
 
 ### Si la NBA bloque ton IP (403 « Access Denied »)
 
+Le panneau l'indique avec un message dédié et réessaie tout seul toutes les 15 minutes (pas plus souvent : insister prolonge le blocage).
+
 Akamai, le service qui protège `cdn.nba.com`, peut bloquer temporairement une IP qui a envoyé des requêtes ressemblant à un robot (des `curl`, des rafales). Pour le vérifier, ouvrir `https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json` dans un onglet normal : si on voit « Access Denied », c'est l'IP qui est bloquée et le code n'y est pour rien. Attendre (de quelques dizaines de minutes à quelques heures) et utiliser le mode démo en attendant. **Ne jamais faire de `curl` vers la NBA depuis le poste de développement.**
 
 ### Fixtures de test
@@ -122,8 +124,7 @@ Akamai, le service qui protège `cdn.nba.com`, peut bloquer temporairement une I
 
 ```
 manifest.json            extension Chrome (Manifest V3)
-rules/nba_headers.json   en-têtes Referer/Origin pour les sources NBA
-background.js            service worker : ouvre le panneau latéral au clic sur l'icône
+background.js            service worker : ouvre le panneau au clic sur l'icône, pose la règle d'en-têtes NBA
 panel/                   interface : panel.html/css/js, render.js (rendu d'une carte), demo.js (mode démo)
 fonts/                   Poppins (licence OFL, embarquée : aucun appel à Google Fonts)
 icons/                   icônes I// 16/48/128
@@ -133,13 +134,18 @@ src/logic/               logique pure, sans chrome.*, testée sous Node
   absents.js             qui est absent (terminé / en cours), résumé sans score
   reasons.js             raisons d'absence en français
   card.js                modèle de carte affichable (liste blanche anti-spoiler)
+  links.js               URLs nba.com (match, /games, synchro), URL des issues
+  rules.js               règle Referer/Origin limitée aux requêtes de l'extension
+  errors.js              message et délai de réessai si les données NBA sont injoignables (403 dédié)
 src/data/                accès réseau et cache (chrome.storage.local injecté)
   cache.js               cache avec durée de vie, valeur périmée resservie si échec
   sources.js             URLs NBA, fetchJson (timeout 10 s), getSchedule / getBoxInfo / getMinutesIndex
 scripts/apercu.js        aperçu des cartes dans le terminal
-dev/                     pages de capture et de vérification (exclues du paquet publié)
+scripts/package.js       paquet du Chrome Web Store (npm run paquet)
+dev/                     pages de capture, de vérification et d'images du Store (exclues du paquet publié)
 tests/                   tests node:test + fixtures
 docs/superpowers/        design (specs/) et plan d'implémentation (plans/)
+docs/store/              fiche Chrome Web Store, politique de confidentialité, images
 docs/references/         direction artistique « L'Ardoise » et code Python du projet précédent (daily_dashboard.py)
 ```
 
@@ -152,6 +158,21 @@ docs/references/         direction artistique « L'Ardoise » et code Python du 
 - Règles pour les agents IA et les contributeurs : `AGENTS.md`
 - Direction artistique : `docs/references/direction_artistique_ardoise.md`
 
-## Publication (à venir)
+## Publication
 
-Le paquet envoyé au Chrome Web Store ne doit contenir que `manifest.json`, `background.js`, `rules/`, `panel/`, `src/`, `fonts/` et `icons/`. En sont exclus `dev/`, `tests/`, `docs/`, `scripts/` et les fichiers Markdown. Le mode démo lit `tests/fixtures/` : il ne fonctionnera donc pas dans la version publiée, et c'est voulu.
+```bash
+npm test
+npm run paquet        # → dist/linfirmerie-<version>.zip
+```
+
+Le paquet ne contient que `manifest.json`, `background.js`, `panel/`, `src/`, `fonts/` et `icons/` (sans `dev/`, `tests/`, `docs/`, `scripts/` ni Markdown). Le mode démo lit `tests/fixtures/` : il ne fonctionne donc pas dans la version publiée, et c'est voulu.
+
+Tout le reste (textes de la fiche, justification des permissions, images, étapes) est dans `docs/store/fiche-chrome-web-store.md`. Politique de confidentialité : `docs/store/confidentialite.md`. Images régénérables depuis `dev/store/capture.html` (1280×800) et `dev/store/promo.html` (440×280).
+
+## Licence et avertissement
+
+Code sous licence [MIT](LICENSE). Police Poppins sous licence OFL (`fonts/OFL.txt`).
+
+L'Infirmerie est un projet personnel, gratuit et non commercial, **sans lien avec la NBA**, ses équipes ou ses partenaires, ni approuvé par eux. « NBA » et les noms d'équipes sont des marques de leurs propriétaires, cités pour décrire les matchs ; aucun logo n'est utilisé. Les données viennent de pages publiques non documentées de nba.com et peuvent changer ou disparaître sans préavis.
+
+Un problème, une idée ? [Ouvrir une issue](https://github.com/belhab8/linfirmerie_web_extension/issues).

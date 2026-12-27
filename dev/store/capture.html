@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Capture Store 1280×800</title>
+  <link rel="stylesheet" href="store.css">
+  <style>
+    body { width: 1280px; height: 800px; display: flex; align-items: center; gap: 72px; padding: 0 88px; }
+    .pitch { flex: 1; }
+    .pitch .brand { font-size: 56px; line-height: 1.1; margin: 0 0 20px; }
+    .pitch p { font-size: 22px; line-height: 1.5; margin: 0 0 28px; }
+    ul { list-style: none; padding: 0; margin: 0; font-size: 18px; line-height: 2; }
+    li::before { content: '— '; color: #71717A; }
+    iframe { width: 420px; height: 720px; border: 1px solid #27272A; border-radius: 12px; background: #09090B; }
+  </style>
+</head>
+<body>
+  <div class="pitch">
+    <h1 class="brand">L'Infirmerie //</h1>
+    <p class="muted">Les absents de chaque match de basket US,<br>sans spoiler, pour choisir ton replay du matin.</p>
+    <ul>
+      <li><span class="star">★</span> cadres et rotation, groupés par équipe</li>
+      <li>raison de l'absence et détail de la blessure</li>
+      <li>ni score, ni quart-temps, ni statistiques</li>
+      <li>panneau latéral synchronisé avec nba.com</li>
+    </ul>
+  </div>
+  <iframe id="panel" src="../../panel/panel.html?demo" title="Panneau"></iframe>
+  <script>
+    // Déplie la première carte du mode démo pour montrer les absents.
+    const frame = document.getElementById('panel');
+    frame.addEventListener('load', () => setTimeout(() => {
+      const doc = frame.contentDocument;
+      doc.getElementById('notes').replaceChildren();
+      // Le mode démo n'a de données que pour 2 matchs : on retire les cartes sans absents.
+      for (const c of doc.querySelectorAll('details.card')) if (/indisponibles/.test(c.textContent)) c.remove();
+      const first = doc.querySelector('details.card');
+      if (first) first.open = true;
+    }, 1500));
+  </script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { gameUrl, gamesDayUrl, isGamesListUrl, pickGamesTab, dateFromGamesUrl, takeEcho } from '../src/logic/links.js';
+import { gameUrl, gamesDayUrl, isGamesListUrl, pickGamesTab, dateFromGamesUrl, takeEcho, ISSUES_URL } from '../src/logic/links.js';
 
 const card = { gameId: '0022600010', away: { tricode: 'SAS', name: 'x' }, home: { tricode: 'NYK', name: 'y' } };
 
@@ -50,4 +50,8 @@ test('takeEcho: chaque URL posée par la synchro n\'est ignorée qu\'une fois', 
   assert.equal(takeEcho(pending, u('2026-12-24')), true);
   assert.equal(takeEcho(pending, u('2026-12-25')), false); // l'utilisateur revient au 25 sur nba.com : suivi
   assert.equal(pending.size, 0);
+});
+
+test('ISSUES_URL: issues du dépôt GitHub', () => {
+  assert.equal(ISSUES_URL, 'https://github.com/belhab8/linfirmerie_web_extension/issues');
 });

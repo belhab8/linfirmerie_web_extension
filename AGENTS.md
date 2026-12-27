@@ -7,7 +7,7 @@ Le design (`docs/superpowers/specs/`) fait autorité. Le plan (`docs/superpowers
 
 1. **Zéro spoiler.** Seul le modèle `Card` (liste blanche de champs) atteint l'affichage. Ne jamais afficher, ni stocker dans le cache, un score, un quart-temps, un chrono, une prolongation, des leaders ou un bilan victoires-défaites. Tout nouveau champ affiché doit passer par la liste blanche et son test.
 2. **Rendu DOM sûr** : `textContent` / `createElement` uniquement, jamais `innerHTML` avec des données.
-3. **Modules purs** : `src/logic/` n'utilise jamais `chrome.*`, pour rester testable sous Node. Les accès `chrome.*` et réseau sont dans `src/data/`, `panel/` et `background.js`. Les URLs nba.com (liens, synchro) sont construites dans `src/logic/links.js`.
+3. **Modules purs** : `src/logic/` n'utilise jamais `chrome.*`, pour rester testable sous Node. Les accès `chrome.*` et réseau sont dans `src/data/`, `panel/` et `background.js`. La règle d'en-têtes NBA est construite dans `src/logic/rules.js` (limitée aux requêtes de l'extension par `initiatorDomains`) et posée dynamiquement par `background.js` : ne pas revenir à une règle statique qui toucherait les requêtes des autres sites. Les URLs nba.com (liens, synchro) sont construites dans `src/logic/links.js`.
 4. **Aucune dépendance** : pas de npm, pas de bundler. JS natif en modules ES, Manifest V3.
 5. **Interface en français.** Identifiants de code en anglais.
 6. **Fuseau du navigateur**, jamais Paris en dur (la communauté inclut le Québec).
@@ -38,3 +38,4 @@ Le design (`docs/superpowers/specs/`) fait autorité. Le plan (`docs/superpowers
 - Branche de travail : `feat/absents-popup`. Messages de commit en français, préfixés `feat:` / `test:` / `chore:` / `docs:`.
 - Tenir `CHANGELOG.md` à jour à chaque étape.
 - Les idées hors périmètre vont dans `BACKLOG.md` (valeur, effort, risques). Un élément du backlog passe par une discussion de design avant d'être développé.
+- Publication : `npm run paquet`, puis `docs/store/fiche-chrome-web-store.md`. À chaque version, monter `version` dans `manifest.json` **et** `package.json` (un test vérifie qu'elles sont égales).

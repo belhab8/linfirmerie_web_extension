@@ -178,3 +178,6 @@ main { flex: 1; }
   color: var(--text-muted);
   border-top: 1px solid var(--border-subtle);
 }
+
+.foot-link { color: var(--text-secondary); text-decoration: none; border-bottom: 1px solid var(--border-subtle); }
+.foot-link:hover, .foot-link:focus-visible { outline: none; color: var(--text-primary); border-bottom-color: var(--text-primary); }

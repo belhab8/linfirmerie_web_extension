@@ -6,7 +6,8 @@ import { dayIndexFor, dayLabel, navBounds, dayAfterRefresh } from '../src/logic/
 import { buildCard } from '../src/logic/card.js';
 import { renderCard } from './render.js';
 import { loadDemoDeps } from './demo.js';
-import { gamesDayUrl, pickGamesTab, dateFromGamesUrl, takeEcho } from '../src/logic/links.js';
+import { gamesDayUrl, pickGamesTab, dateFromGamesUrl, takeEcho, ISSUES_URL } from '../src/logic/links.js';
+import { loadErrorInfo } from '../src/logic/errors.js';
 
 const $ = (id) => document.getElementById(id);
 const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -19,6 +20,7 @@ let current = -1;
 let maxIndex = -1;
 let startIndex = -1; // jour par défaut au dernier chargement
 let loadedAt = 0;
+let retryTimer = null;
 const REFRESH_MS = 60 * 60 * 1000; // rafraîchissement automatique toutes les heures
 let renderToken = 0;
 const pendingSync = new Set(); // URLs posées par syncNbaTab : leur écho onUpdated est ignoré une fois
@@ -101,6 +103,7 @@ function showNotes() {
 }
 
 async function init() {
+  clearTimeout(retryTimer);
   $('notes').replaceChildren();
   current = -1;
   updateNav();
@@ -109,8 +112,10 @@ async function init() {
     deps = isDemo ? await loadDemoDeps() : { area: chrome.storage.local, fetchJson, now: new Date() };
     loadedAt = Date.now();
     [days, minutes] = await Promise.all([getSchedule(deps), getMinutesIndex(deps)]);
-  } catch {
-    message('Impossible de joindre les données NBA. Réessaie dans un instant.', true);
+  } catch (err) {
+    const info = loadErrorInfo(err);
+    message(info.text, true);
+    retryTimer = setTimeout(init, info.retryMs); // réessai automatique, espacé
     return;
   }
   showNotes();
@@ -167,6 +172,8 @@ function goTo(i) {
   showDay(i);
   syncNbaTab(days[i].date);
 }
+
+$('issues').href = ISSUES_URL;
 
 setInterval(refresh, REFRESH_MS);
 if (isDemo) window.rafraichir = refresh; // test manuel : rafraichir() dans la console du panneau

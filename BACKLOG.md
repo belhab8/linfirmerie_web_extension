@@ -17,7 +17,8 @@ Premiers tests de l'utilisateur concluants dans le vrai Chrome (27/12/2026, apr�
 ### B2 — Robustesse face au blocage Akamai · M
 Si des utilisateurs normaux se font bloquer comme le développeur, l'approche « tout dans l'extension » est fragile.
 - Mesurer : qui est bloqué, combien de temps, avec ou sans cookies.
-- Options : limiter encore les appels (cache plus long, pas de rechargement en rafale), réessai espacé, message d'aide dédié au 403. En dernier recours, revenir aux approches B ou C du design (serveur qui précalcule, JSON statique).
+- Fait (1.0.0) : message dédié au 403 et réessai espacé (15 min).
+- Options restantes : limiter encore les appels (cache plus long). En dernier recours, revenir aux approches B ou C du design (serveur qui précalcule, JSON statique).
 
 ## Fonctionnalités
 
@@ -34,21 +35,12 @@ Pour ceux qui regardent en direct : statuts Out / Doubtful / Questionable / Prob
 - Sources possibles : rapport officiel NBA (PDF publié plusieurs fois par jour, à analyser), ou API non officielle ESPN (JSON par équipe).
 - Les statuts « Questionable » demandent un affichage nuancé, et la fraîcheur des données compte (décisions 30 à 90 min avant le match).
 
-## Publication
-
-### P1 — Publication sur le Chrome Web Store · M
-- Script de paquet : n'inclure que `manifest.json`, `background.js`, `rules/`, `panel/`, `src/`, `fonts/`, `icons/` (sans `dev/`, `tests/`, `docs/`, `scripts/`, Markdown).
-- Fiche Store en français, captures d'écran (le mode démo est idéal), politique de confidentialité (aucune donnée collectée, seulement du cache local).
-- Justifier les permissions : `host_permissions` NBA (`cdn`, `stats`, et `www.nba.com` pour la synchro de l'onglet /games), `declarativeNetRequestWithHostAccess` (réécriture Referer/Origin), `sidePanel`, `storage`.
-- Vérifier la marque : pas de logo NBA, nom sans « NBA » en tête.
-
 ## Petites améliorations
 
 - **Q2** — Rafraîchir les fixtures de test en début de saison 2027-28 : les tests dépendent de valeurs précises des fichiers actuels. · S
 
 ## Relecture globale du 27/12/2026 : points mineurs reportés
 
-- **R1** — La règle d'en-têtes (DNR) s'applique aussi aux requêtes d'autres sites vers cdn/stats.nba.com (Origin réécrit → CORS cassé chez eux). À restreindre à l'extension avant la publication (règle de session `tabIds: [TAB_ID_NONE]` ou `initiatorDomains`), à vérifier dans Chrome.
 - **R2** — `tabs.onUpdated` ne vérifie pas la fenêtre : avec deux fenêtres, une date changée dans l'autre fait bouger le panneau.
 - **R3** — Accessibilité : le lien « Regarder le match » et des éléments bloc sont dans `<summary>` (HTML invalide, lien parfois inaccessible aux lecteurs d'écran). Sortir le lien du résumé.
 - **R4** — Carte dépliable sans contenu (à venir sans données, absents indisponibles) ; match à venir avec seulement des masqués : pas de décompte ni de chevron.
@@ -58,6 +50,8 @@ Pour ceux qui regardent en direct : statuts Out / Doubtful / Questionable / Prob
 - **R9** — Aucun test sur `panel/panel.js` (ordre d'`init`, alignement, bornage, échos) ; pas de test « seule la saison précédente échoue » (aujourd'hui tout ou rien).
 
 ## Fait
+
+- **P1 / R1** — Préparation du Store (1.0.0, 27/12/2026) : paquet, fiche, confidentialité, images, licence MIT, règle d'en-têtes limitée à l'extension. Reste à faire par l'utilisateur : compte développeur, envoi, et vérifier dans Chrome que la règle dynamique s'applique bien (onglet Réseau : en-tête `Referer: https://www.nba.com/` sur les requêtes cdn.nba.com).
 
 - **F3 / R6** — Rafraîchissement toutes les heures, et au retour sur le panneau après plus d'une heure (27/12/2026).
 

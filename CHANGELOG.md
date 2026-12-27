@@ -4,7 +4,13 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [1.0.0] — 2026-12-27
+
+Première version publique.
+
 ### Ajouté
+- **Préparation du lancement** : paquet du Chrome Web Store (`npm run paquet`, zip sans dépendance), fiche du Store en français, politique de confidentialité, images 1280×800 et 440×280 générées depuis le mode démo (`dev/store/`), licence MIT, avertissement légal, lien « Signaler un problème » (issues GitHub) en pied de panneau, `homepage_url`.
+- **Message dédié au blocage 403** de nba.com, avec réessai automatique espacé (15 min ; 2 min pour les autres erreurs).
 - **Rafraîchissement horaire** du panneau (et au retour après plus d'une heure) : le panneau resté sur le jour par défaut passe au nouveau jour le matin, un jour choisi est conservé, les cartes dépliées restent ouvertes, sans « Chargement… » (`navBounds`, `dayAfterRefresh`). `rafraichir()` en mode démo.
 - **Cartes repliables** (`<details>`), pliées par défaut : résumé « X cadres et X rotations manquants » (ou « Aucun absent majeur » / « Absents indisponibles »), le lien vers le match reste accessible plié.
 - **Calendrier** : bouton 📅 à gauche des flèches, sélecteur de date natif borné aux jours disponibles ; une date sans match mène au prochain jour avec des matchs (`dayIndexFor`).
@@ -23,6 +29,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 - Documentation : design, plan d'implémentation, `README.md`, `AGENTS.md`, ce changelog.
 
 ### Modifié
+- La règle d'en-têtes Referer/Origin est posée dynamiquement par `background.js` et limitée aux requêtes de l'extension (`initiatorDomains`) : les autres sites qui appellent cdn/stats.nba.com ne sont plus touchés. `rules/nba_headers.json` supprimé, service worker en module.
 - Pied de panneau : « Projet personnel, à but non commercial et sans lien avec la NBA ». Direction artistique et `daily_dashboard.py` (projet précédent, référence) rangés dans `docs/references/`.
 - Relecture globale : le panneau suit à nouveau une date de nba.com déjà visitée et n'est plus déréglé par des clics rapides sur ◀ ▶ (`takeEcho`) ; minutes de stats.nba.com servies depuis le cache même périmées, rafraîchies en arrière-plan (`cachedSwr`) : plus de 10 s d'attente quand stats.nba.com est lent ; saison précédente rechargée tous les 30 jours au lieu d'être figée à vie.
 - **Minimum de 10 matchs** pour qu'une moyenne de minutes compte, sur la saison courante comme sur la précédente. En dessous sur les deux saisons, ou sans aucune minute : **masqué** (avant : rotation). Si la pondération est indisponible, tout reste en rotation.
