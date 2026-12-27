@@ -15,6 +15,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 - Documentation : design, plan d'implémentation, `README.md`, `AGENTS.md`, ce changelog.
 
 ### Modifié
+- Projet renommé **L'Infirmerie** (monogramme `I//`, marque « L'Infirmerie // » dans la popup).
+- Paliers relevés : cadre au-dessus de 27 min, rotation de 15 à 27 min, masqué sous 15 min (il y avait trop d'absents affichés par match).
 - Les pages `spike/` deviennent `dev/` : elles sont conservées pour la capture de fixtures et la vérification du cache, et exclues du paquet publié.
 - L'étoile des cadres devient ★ ambre (direction artistique) au lieu de l'emoji ⭐.
 

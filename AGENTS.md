@@ -1,6 +1,6 @@
 # AGENTS.md — règles pour les agents IA et les contributeurs
 
-Extension Chrome « Absents du soir — basket US ». Voir `README.md` pour le fonctionnement et les tests.
+Extension Chrome « L'Infirmerie — basket US » (monogramme `I//`). Voir `README.md` pour le fonctionnement et les tests.
 Le design (`docs/superpowers/specs/`) fait autorité. Le plan (`docs/superpowers/plans/`) en découle.
 
 ## Règles non négociables
@@ -17,7 +17,7 @@ Le design (`docs/superpowers/specs/`) fait autorité. Le plan (`docs/superpowers
 
 ## Règles métier
 
-- Paliers (fixés par l'utilisateur) : cadre si MPG > 25, rotation si 10 ≤ MPG ≤ 25 ou aucune minute sur 2 saisons, masqué si MPG < 10. Constantes dans `src/logic/weighting.js`.
+- Paliers (fixés par l'utilisateur) : cadre si MPG > 27, rotation si 15 ≤ MPG ≤ 27 ou aucune minute sur 2 saisons, masqué si MPG < 15 (relevés le 27/12/2026 : trop de monde par match avec 10/25). Constantes dans `src/logic/weighting.js`.
 - Saison de référence : la courante si le joueur a ≥ 10 matchs joués, sinon la précédente, sinon la courante si > 0 match.
 - Absents :
   - match terminé : `played === "0"` ;

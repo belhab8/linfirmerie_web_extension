@@ -1,4 +1,4 @@
-# Absents du soir — basket US
+# L'Infirmerie // — basket US
 
 Extension Chrome pour la communauté NBA francophone : elle liste les matchs de la nuit et, pour chacun, les **joueurs absents qui comptent**, **sans jamais révéler de score**. Le but : choisir son replay le matin, sans se spoiler.
 
@@ -11,9 +11,9 @@ Extension Chrome pour la communauté NBA francophone : elle liste les matchs de 
   - Match terminé : les joueurs qui n'ont pas joué.
   - Match en cours ou à venir : les joueurs déclarés inactifs.
 - **Pondération** : minutes par match (`stats.nba.com`).
-  - ★ **cadre** : plus de 25 min.
-  - **rotation** : de 10 à 25 min, ou aucune minute sur deux saisons.
-  - **masqué** : moins de 10 min, affiché seulement en dépliant « voir tous les absents ».
+  - ★ **cadre** : plus de 27 min.
+  - **rotation** : de 15 à 27 min, ou aucune minute sur deux saisons.
+  - **masqué** : moins de 15 min, affiché seulement en dépliant « voir tous les absents ».
 - **Zéro spoiler** : seuls les équipes, l'heure, l'état (« En cours », « À venir », « Reporté ») et les absents sont affichés. Jamais de score, de quart-temps, de leaders ni de bilan.
 
 Tout tourne dans l'extension : pas de serveur, pas de compte. Les sources NBA ne sont pas officielles et peuvent changer sans préavis.
@@ -49,7 +49,7 @@ Affiche la **carte** de chaque match (équipes, heure dans ton fuseau, état, ab
 ### Test manuel dans Chrome (popup réelle)
 
 1. Après chaque modification du code, cliquer sur l'icône ⟳ de l'extension dans `chrome://extensions`.
-2. Cliquer sur l'icône `A//` de l'extension. La popup charge la nuit passée.
+2. Cliquer sur l'icône `I//` de l'extension. La popup charge la nuit passée.
 3. Clic droit dans la popup → **Inspecter** : console et onglet **Réseau** (appels à `cdn.nba.com` / `stats.nba.com` et leurs codes HTTP).
 4. Checklist :
    - aucun score ni chiffre de match visible (seules les heures et le compteur « voir tous les absents (n) ») ;
@@ -109,7 +109,7 @@ manifest.json            extension Chrome (Manifest V3)
 rules/nba_headers.json   en-têtes Referer/Origin pour les sources NBA
 popup/                   interface : popup.html/css/js, render.js (rendu d'une carte), demo.js (mode démo)
 fonts/                   Poppins (licence OFL, embarquée : aucun appel à Google Fonts)
-icons/                   icônes A// 16/48/128
+icons/                   icônes I// 16/48/128
 src/logic/               logique pure, sans chrome.*, testée sous Node
   schedule.js            calendrier, jour par défaut, libellés
   weighting.js           saisons, minutes par match, paliers

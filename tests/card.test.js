@@ -41,8 +41,8 @@ test('carte du match terminé réel', () => {
   assert.equal(c.startTime, '18:00'); // 17:00Z le 25 déc. à Paris
   assert.equal(c.absentsAvailable, true);
   assert.deepEqual(c.absents.cadre.map((a) => a.name), ['D. Fox', 'L. Shamet']); // tri MPG décroissant
-  assert.equal(c.absents.rotation.length, 8);
-  assert.equal(c.absents.masque.length, 5);
+  assert.deepEqual(c.absents.rotation.map((a) => a.name), ['K. Johnson', 'M. McBride', 'J. Quaintance']);
+  assert.equal(c.absents.masque.length, 10);
 });
 
 test('état pris du boxscore plutôt que du calendrier', () => {

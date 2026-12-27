@@ -32,14 +32,16 @@ test('parseMinutesRows: fixture réelle', () => {
 test('paliers et bornes', () => {
   const i = idx([
     { playerId: 1, gp: 40, min: 1200 },
-    { playerId: 2, gp: 40, min: 1000 },
-    { playerId: 3, gp: 40, min: 400 },
-    { playerId: 4, gp: 40, min: 396 },
+    { playerId: 2, gp: 40, min: 1080 },
+    { playerId: 3, gp: 40, min: 600 },
+    { playerId: 4, gp: 40, min: 596 },
+    { playerId: 9, gp: 40, min: 1084 },
   ]);
   assert.equal(tierFor(1, i), 'cadre'); // 30
-  assert.equal(tierFor(2, i), 'rotation'); // 25 pile
-  assert.equal(tierFor(3, i), 'rotation'); // 10 pile
-  assert.equal(tierFor(4, i), 'masque'); // 9.9
+  assert.equal(tierFor(9, i), 'cadre'); // 27,1
+  assert.equal(tierFor(2, i), 'rotation'); // 27 pile
+  assert.equal(tierFor(3, i), 'rotation'); // 15 pile
+  assert.equal(tierFor(4, i), 'masque'); // 14,9
 });
 
 test('< 10 matchs => saison précédente', () => {

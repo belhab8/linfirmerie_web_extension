@@ -5,8 +5,8 @@
 /** @typedef {{current: Map<number, MinutesRow>, previous: Map<number, MinutesRow>}} MinutesIndex */
 /** @typedef {'cadre'|'rotation'|'masque'} Tier */
 
-const CADRE_ABOVE = 25; // > 25 MPG
-const ROTATION_FROM = 10; // >= 10 MPG
+const CADRE_ABOVE = 27; // > 27 MPG
+const ROTATION_FROM = 15; // >= 15 MPG
 const MIN_GAMES_CURRENT = 10;
 
 const seasonLabel = (start) => `${start}-${String((start + 1) % 100).padStart(2, '0')}`;
