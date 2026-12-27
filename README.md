@@ -175,4 +175,4 @@ Code sous licence [MIT](LICENSE). Police Poppins sous licence OFL (`fonts/OFL.tx
 
 L'Infirmerie est un projet personnel, gratuit et non commercial, **sans lien avec la NBA**, ses équipes ou ses partenaires, ni approuvé par eux. « NBA » et les noms d'équipes sont des marques de leurs propriétaires, cités pour décrire les matchs ; aucun logo n'est utilisé. Les données viennent de pages publiques non documentées de nba.com et peuvent changer ou disparaître sans préavis.
 
-Un problème, une idée ? [Ouvrir une issue](https://github.com/belhab8/nba_injuries_extension/issues).
+Un problème, une idée ? [Ouvrir une issue](https://github.com/belhab8/linfirmerie_web_extension/issues).

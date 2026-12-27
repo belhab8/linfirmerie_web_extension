@@ -53,5 +53,5 @@ test('takeEcho: chaque URL posée par la synchro n\'est ignorée qu\'une fois', 
 });
 
 test('ISSUES_URL: issues du dépôt GitHub', () => {
-  assert.equal(ISSUES_URL, 'https://github.com/belhab8/nba_injuries_extension/issues');
+  assert.equal(ISSUES_URL, 'https://github.com/belhab8/linfirmerie_web_extension/issues');
 });
