@@ -15,6 +15,8 @@ Extension Chrome pour la communauté NBA francophone : elle liste les matchs de 
   - **rotation** : de 15 à 27 min, ou aucune minute sur deux saisons.
   - **masqué** : moins de 15 min, affiché seulement en dépliant « voir tous les absents ».
 - **Affichage par équipe** : dans chaque carte, un bloc par équipe (l'équipe à l'extérieur d'abord), avec les cadres puis la rotation, triés par minutes. Une équipe sans absent notable affiche « Aucun absent majeur ». « Voir tous les absents » liste les masqués, triés par équipe.
+- **Ouvrir le match** : chaque carte (sauf match reporté) a un lien vers le replay sur nba.com (`/game/{ext}-vs-{dom}-{gameId}?watchFullGame`), ouvert dans l'onglet courant, à côté du panneau. ⚠️ La page nba.com peut afficher le score : active **« Hide scores »** sur nba.com/games.
+- **Synchro nba.com** : quand on change de jour avec ◀ ▶, l'onglet `nba.com/games` ouvert dans la fenêtre (l'actif en priorité) passe à la même date. Aucun onglet n'est ouvert si aucun n'existe.
 - **Zéro spoiler** : seuls les équipes, l'heure, l'état (« En cours », « À venir », « Reporté ») et les absents sont affichés. Jamais de score, de quart-temps, de leaders ni de bilan.
 
 Tout tourne dans l'extension : pas de serveur, pas de compte. Les sources NBA ne sont pas officielles et peuvent changer sans préavis.
@@ -58,6 +60,8 @@ Affiche la **carte** de chaque match (équipes, heure dans ton fuseau, état, ab
    - la journée par défaut est la nuit passée ; ◀ remonte les jours, ▶ va jusqu'aux matchs de ce soir ;
    - les absents sont groupés par équipe (extérieur d'abord) ; « voir tous les absents » se déplie, trié par équipe ;
    - le panneau reste lisible quand on change sa largeur ;
+   - « Ouvrir le match ↗ » remplace l'onglet courant par la page du match sur nba.com (en mode démo : nouvel onglet) ;
+   - avec un onglet `nba.com/games` ouvert, ◀ ▶ le fait changer de date ;
    - Wi-Fi coupé et cache vidé : message « Impossible de joindre les données NBA » + bouton **Réessayer** ;
    - si possible un soir : un match en cours affiche le badge « En cours » et seulement les inactifs déclarés.
 

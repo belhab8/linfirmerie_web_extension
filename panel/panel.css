@@ -45,7 +45,7 @@ main { flex: 1; }
   border-bottom: 1px solid var(--border-subtle);
 }
 .brand { font-weight: 700; font-size: 16px; letter-spacing: -0.025em; white-space: nowrap; }
-.slash { color: var(--text-muted); }
+.slash { color: var(--text-primary); }
 .daynav { display: flex; align-items: center; gap: 6px; }
 .day { font-size: 12px; font-weight: 500; color: var(--text-secondary); white-space: nowrap; }
 
@@ -104,7 +104,17 @@ main { flex: 1; }
   color: var(--text-secondary);
 }
 .badge-live { color: var(--bg-primary); background: var(--text-primary); border-color: var(--text-primary); }
-.teams { margin: 0 0 6px; font-size: 12px; color: var(--text-muted); }
+.teams { margin: 0; font-size: 12px; color: var(--text-muted); }
+.open-game {
+  display: inline-block;
+  margin: 2px 0 6px;
+  font-size: 12px; font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.open-game:hover { color: var(--text-primary); border-bottom-color: var(--text-primary); }
+.open-game:focus-visible { outline: none; color: var(--text-primary); border-bottom-color: var(--text-primary); }
 
 .team-block { padding: 6px 0 2px; }
 .team-block + .team-block { border-top: 1px solid var(--border-subtle); margin-top: 4px; padding-top: 8px; }

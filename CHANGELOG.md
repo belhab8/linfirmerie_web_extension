@@ -5,6 +5,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 ## [Non publié]
 
 ### Ajouté
+- **Ouvrir le match** (backlog F1) : lien vers le replay nba.com sur chaque carte, avec un avertissement score en info-bulle et une astuce « Hide scores » en pied de panneau. Fonctions pures dans `src/logic/links.js`.
+- **Synchro nba.com** (backlog F2) : ◀ ▶ fait changer de date l'onglet `nba.com/games` ouvert. Nouvelle permission d'hôte `https://www.nba.com/*`.
 - **Étape 7 — Popup** (`popup/`) : popup 360 px selon la direction artistique « L'Ardoise // » (dark mode monochrome Zinc, Poppins embarquée, bordures 1px, étoile ambre pour les cadres). Navigation ◀ ▶ par journée (jusqu'aux matchs de ce soir), badges « En cours » / « À venir » / « Reporté », absents repliables, notes « Pondération indisponible », message d'erreur avec bouton « Réessayer ». Rendu sans `innerHTML`. Icônes `A//`. **Mode démo** `popup.html?demo` sur les fixtures.
 - **Étape 6 — Données et cache** (`src/data/`) : `fetchJson` avec délai de 10 s, calendrier en cache 6 h, boxscores des matchs terminés en cache pour toujours (jamais ceux en cours), minutes en cache 7 jours (saison précédente pour toujours). Si une source échoue, la valeur périmée en cache est resservie. Si les minutes sont introuvables, la pondération est désactivée proprement. Le cache ne contient aucun score. Page de vérification `spike/sources.html`.
 - **Étape 5 — Carte** (`src/logic/card.js`) : modèle de carte en liste blanche stricte (équipes, heure, état, absents par palier triés par minutes). L'état vient du boxscore s'il existe, sinon du calendrier. Gère les matchs reportés et les boxscores en erreur (« Absents indisponibles »). `npm run apercu` affiche désormais la carte complète.
@@ -16,6 +18,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 - Documentation : design, plan d'implémentation, `README.md`, `AGENTS.md`, ce changelog.
 
 ### Modifié
+- « // » de l'en-tête en blanc, comme le logo (backlog Q1).
 - **Panneau latéral** à la place de la popup : un clic sur l'icône ouvre le panneau (`side_panel` + `background.js`, Chrome 116 ou plus). Il reste ouvert pendant la navigation, et sa mise en page s'adapte à la largeur choisie. Dossier `popup/` renommé `panel/`, mode démo sur `panel/panel.html?demo`.
 - Absents **groupés par équipe** dans chaque carte (extérieur d'abord), avec les cadres puis la rotation. « Voir tous les absents » est trié par équipe. Le mode démo réattribue les équipes du faux match en cours.
 - Logo : **I à empattements** (barres haute et basse) dessiné géométriquement, et `//` en blanc à la même hauteur.

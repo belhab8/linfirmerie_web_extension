@@ -7,7 +7,7 @@ Le design (`docs/superpowers/specs/`) fait autorité. Le plan (`docs/superpowers
 
 1. **Zéro spoiler.** Seul le modèle `Card` (liste blanche de champs) atteint l'affichage. Ne jamais afficher, ni stocker dans le cache, un score, un quart-temps, un chrono, une prolongation, des leaders ou un bilan victoires-défaites. Tout nouveau champ affiché doit passer par la liste blanche et son test.
 2. **Rendu DOM sûr** : `textContent` / `createElement` uniquement, jamais `innerHTML` avec des données.
-3. **Modules purs** : `src/logic/` n'utilise jamais `chrome.*`, pour rester testable sous Node. Les accès `chrome.*` et réseau sont dans `src/data/`, `panel/` et `background.js`.
+3. **Modules purs** : `src/logic/` n'utilise jamais `chrome.*`, pour rester testable sous Node. Les accès `chrome.*` et réseau sont dans `src/data/`, `panel/` et `background.js`. Les URLs nba.com (liens, synchro) sont construites dans `src/logic/links.js`.
 4. **Aucune dépendance** : pas de npm, pas de bundler. JS natif en modules ES, Manifest V3.
 5. **Interface en français.** Identifiants de code en anglais.
 6. **Fuseau du navigateur**, jamais Paris en dur (la communauté inclut le Québec).

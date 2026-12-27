@@ -1,0 +1,33 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { gameUrl, gamesDayUrl, isGamesListUrl, pickGamesTab } from '../src/logic/links.js';
+
+const card = { gameId: '0022600010', away: { tricode: 'SAS', name: 'x' }, home: { tricode: 'NYK', name: 'y' } };
+
+test('gameUrl: page du match en mode « Watch »', () => {
+  assert.equal(gameUrl(card), 'https://www.nba.com/game/sas-vs-nyk-0022600010?watchFullGame');
+});
+
+test('gamesDayUrl: liste des matchs à la date US', () => {
+  assert.equal(gamesDayUrl('2026-12-26'), 'https://www.nba.com/games?date=2026-12-26');
+});
+
+test('isGamesListUrl', () => {
+  assert.equal(isGamesListUrl('https://www.nba.com/games'), true);
+  assert.equal(isGamesListUrl('https://www.nba.com/games?date=2026-12-25'), true);
+  assert.equal(isGamesListUrl('https://www.nba.com/games/'), true);
+  assert.equal(isGamesListUrl('https://www.nba.com/game/sas-vs-nyk-0022600010'), false);
+  assert.equal(isGamesListUrl('https://www.nba.com/gamestats'), false);
+  assert.equal(isGamesListUrl('https://evil.com/www.nba.com/games'), false);
+  assert.equal(isGamesListUrl(undefined), false);
+});
+
+test('pickGamesTab: onglet actif prioritaire, sinon le premier, sinon null', () => {
+  const a = { id: 1, active: false, url: 'https://www.nba.com/games' };
+  const b = { id: 2, active: true, url: 'https://www.nba.com/games?date=2026-12-25' };
+  const other = { id: 3, active: true, url: 'https://example.com' };
+  assert.equal(pickGamesTab([a, b]).id, 2);
+  assert.equal(pickGamesTab([a, other]).id, 1);
+  assert.equal(pickGamesTab([other]), null);
+  assert.equal(pickGamesTab([]), null);
+});

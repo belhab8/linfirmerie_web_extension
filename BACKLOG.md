@@ -19,18 +19,6 @@ Si des utilisateurs normaux se font bloquer comme le développeur, l'approche «
 
 ## Fonctionnalités
 
-### F1 — Lien « Ouvrir le match » · S
-Sur chaque carte, un lien vers la page du match / du replay sur nba.com, ouvert dans l'onglet courant, à côté du panneau.
-- URL à confirmer : plutôt `https://www.nba.com/game/<away>-vs-<home>-<gameId>` (ex. `nba.com/game/sas-vs-nyk-0022600010`) que `/games/<id>`.
-- ⚠️ **Spoiler** : la page d'un match sur nba.com affiche le score. Viser directement l'onglet vidéo / replay si une URL sans score existe. Sinon, prévenir avant d'ouvrir (« la page nba.com affiche le score »).
-- Permission : aucune pour un simple lien. `tabs` seulement pour réutiliser l'onglet courant.
-
-### F2 — Synchroniser nba.com avec le panneau · M
-Quand on change de jour avec ◀ ▶, l'onglet `nba.com/games` ouvert passe à la même date (`nba.com/games?date=AAAA-MM-JJ`).
-- Permission `tabs`, ou un script injecté dans nba.com.
-- Question : toujours synchroniser, ou seulement si un onglet nba.com/games est déjà ouvert ?
-- La page nba.com/games affiche-t-elle les scores des matchs terminés ? Si oui, même alerte spoiler que F1.
-
 ### F3 — Rafraîchissement automatique du panneau · S
 Le panneau peut rester ouvert des heures sans se mettre à jour (il faut le fermer et le rouvrir). Proposition : recharger quand on revient sur le panneau après plus de 15 min, ou ajouter un bouton ↻.
 
@@ -52,10 +40,15 @@ Pour ceux qui regardent en direct : statuts Out / Doubtful / Questionable / Prob
 ### P1 — Publication sur le Chrome Web Store · M
 - Script de paquet : n'inclure que `manifest.json`, `background.js`, `rules/`, `panel/`, `src/`, `fonts/`, `icons/` (sans `dev/`, `tests/`, `docs/`, `scripts/`, Markdown).
 - Fiche Store en français, captures d'écran (le mode démo est idéal), politique de confidentialité (aucune donnée collectée, seulement du cache local).
-- Justifier les permissions : `host_permissions` NBA, `declarativeNetRequestWithHostAccess` (réécriture Referer/Origin), `sidePanel`, `storage`.
+- Justifier les permissions : `host_permissions` NBA (`cdn`, `stats`, et `www.nba.com` pour la synchro de l'onglet /games), `declarativeNetRequestWithHostAccess` (réécriture Referer/Origin), `sidePanel`, `storage`.
 - Vérifier la marque : pas de logo NBA, nom sans « NBA » en tête.
 
 ## Petites améliorations
 
-- **Q1** — Slashes « // » de l'en-tête du panneau : gris aujourd'hui, à passer en blanc comme le logo ? · S
 - **Q2** — Rafraîchir les fixtures de test en début de saison 2027-28 : les tests dépendent de valeurs précises des fichiers actuels. · S
+
+## Fait
+
+- **Q1** — « // » de l'en-tête en blanc (27/12/2026).
+- **F1** — Lien « Ouvrir le match » (27/12/2026). Reste à vérifier dans Chrome : `?watchFullGame` lance-t-il bien le replay ? Que montre la page avant la vidéo ?
+- **F2** — Synchro de l'onglet nba.com/games avec ◀ ▶ (27/12/2026). Reste à vérifier : la date `?date=` de nba.com est-elle bien la date US ?

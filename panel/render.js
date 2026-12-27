@@ -1,6 +1,8 @@
 // Rendu DOM d'une carte de match. N'utilise que createElement / textContent /
 // append / className (jamais innerHTML) et ne lit QUE le modèle Card.
 
+import { gameUrl } from '../src/logic/links.js';
+
 const BADGES = { live: 'En cours', upcoming: 'À venir', postponed: 'Reporté' };
 
 function el(doc, tag, className, text) {
@@ -23,6 +25,16 @@ function absentItem(doc, a, tier, withTeam) {
   return li;
 }
 
+/** Lien vers le replay sur nba.com. Le clic est géré par panel.js (data-url). */
+function openLink(doc, card) {
+  const a = el(doc, 'a', 'open-game', 'Ouvrir le match ↗');
+  const url = gameUrl(card);
+  a.setAttribute('href', url);
+  a.setAttribute('data-url', url);
+  a.setAttribute('title', 'Attention : la page nba.com peut afficher le score. Active « Hide scores » sur nba.com/games.');
+  return a;
+}
+
 /** @param {Document} doc  @param {import('../src/logic/card.js').Card} card */
 export function renderCard(doc, card) {
   const root = el(doc, 'article', `card state-${card.state}`);
@@ -33,6 +45,7 @@ export function renderCard(doc, card) {
   const badge = BADGES[card.state];
   head.append(matchup, badge ? el(doc, 'span', `badge badge-${card.state}`, badge) : el(doc, 'span', 'time', card.startTime));
   root.append(head, el(doc, 'p', 'teams', `${card.away.name} @ ${card.home.name}`));
+  if (card.state !== 'postponed') root.append(openLink(doc, card));
 
   const { cadre, rotation, masque } = card.absents;
   const played = card.state === 'final' || card.state === 'live';

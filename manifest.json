@@ -25,7 +25,8 @@
   ],
   "host_permissions": [
     "https://cdn.nba.com/*",
-    "https://stats.nba.com/*"
+    "https://stats.nba.com/*",
+    "https://www.nba.com/*"
   ],
   "declarative_net_request": {
     "rule_resources": [

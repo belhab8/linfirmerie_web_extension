@@ -138,3 +138,16 @@ test('tous les absents: triés par équipe (extérieur d\'abord) avec étiquette
   assert.deepEqual(details.byClass('name').map((n) => n.textContent), ['B. Un', 'B. Deux', 'N. Un', 'N. Deux']);
   assert.deepEqual(details.byClass('team').map((n) => n.textContent), ['BOS', 'BOS', 'NYK', 'NYK']);
 });
+
+test('lien « Ouvrir le match » vers le replay nba.com, avec avertissement score', () => {
+  const [link] = renderCard(doc, emptyCard({})).byClass('open-game');
+  assert.equal(link.tagName, 'A');
+  assert.equal(link.attrs.href, 'https://www.nba.com/game/bos-vs-nyk-1?watchFullGame');
+  assert.match(link.textContent, /Ouvrir le match/);
+  assert.match(link.attrs.title, /score/);
+  assert.equal(link.attrs['data-url'], link.attrs.href);
+});
+
+test('pas de lien pour un match reporté', () => {
+  assert.equal(renderCard(doc, emptyCard({ state: 'postponed' })).byClass('open-game').length, 0);
+});

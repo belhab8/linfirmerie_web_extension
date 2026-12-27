@@ -6,6 +6,7 @@ import { defaultDayIndex, dayLabel } from '../src/logic/schedule.js';
 import { buildCard } from '../src/logic/card.js';
 import { renderCard } from './render.js';
 import { loadDemoDeps } from './demo.js';
+import { gamesDayUrl, pickGamesTab } from '../src/logic/links.js';
 
 const $ = (id) => document.getElementById(id);
 const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -82,7 +83,36 @@ async function init() {
   await showDay(start);
 }
 
-$('prev').addEventListener('click', () => current > 0 && showDay(current - 1));
-$('next').addEventListener('click', () => current < maxIndex && showDay(current + 1));
+/** F2 : si un onglet nba.com/games est ouvert dans cette fenêtre, il passe au même jour. */
+async function syncNbaTab(date) {
+  if (isDemo) return;
+  try {
+    const tabs = await chrome.tabs.query({ currentWindow: true, url: 'https://www.nba.com/games*' });
+    const tab = pickGamesTab(tabs);
+    const url = gamesDayUrl(date);
+    if (tab && tab.url !== url) await chrome.tabs.update(tab.id, { url });
+  } catch (err) {
+    console.warn('Synchro nba.com impossible', err);
+  }
+}
+
+function goTo(i) {
+  showDay(i);
+  syncNbaTab(days[i].date);
+}
+
+$('prev').addEventListener('click', () => current > 0 && goTo(current - 1));
+$('next').addEventListener('click', () => current < maxIndex && goTo(current + 1));
+
+// F1 : « Ouvrir le match » ouvre le replay dans l'onglet courant, à côté du panneau.
+// En mode démo (panneau ouvert dans un onglet), on ouvre un nouvel onglet.
+$('list').addEventListener('click', (e) => {
+  const link = e.target.closest('a.open-game');
+  if (!link) return;
+  e.preventDefault();
+  const url = link.dataset.url;
+  if (isDemo) window.open(url, '_blank', 'noopener');
+  else chrome.tabs.update({ url });
+});
 
 init();
