@@ -2,7 +2,7 @@
 
 Extension Chrome pour la communauté NBA francophone : elle liste les matchs de la nuit et, pour chacun, les **joueurs absents qui comptent**, **sans jamais révéler de score**. Le but : choisir son replay le matin, sans se spoiler.
 
-> **État :** en développement (étapes 1 à 4 sur 7 du plan). Calendrier, pondération et extraction des absents sont faits et testés. La popup affiche pour l'instant « En construction ». On peut voir le résultat dans le terminal avec `npm run apercu`.
+> **État :** en développement (étapes 1 à 5 sur 7 du plan). Calendrier, pondération, extraction des absents et modèle de carte sont faits et testés. La popup affiche pour l'instant « En construction ». On peut voir le résultat dans le terminal avec `npm run apercu`.
 
 ## Fonctionnement
 
@@ -44,7 +44,7 @@ npm run apercu                                   # match terminé + match en cou
 npm run apercu -- chemin/vers/boxscore_XXXX.json # n'importe quel boxscore capturé
 ```
 
-Affiche les absents de chaque match classés par palier (⭐ cadres, rotation, masqués), avec la raison en français et les minutes par match. C'est ce que contiendra la popup, en texte.
+Affiche la **carte** de chaque match (équipes, heure dans ton fuseau, état, absents ⭐ cadres puis rotation triés par minutes, puis « voir tous les absents »). C'est exactement ce que la popup aura le droit d'afficher, en version texte.
 
 ### Test manuel dans Chrome
 
@@ -89,7 +89,8 @@ src/logic/               logique pure, sans chrome.*, testée sous Node
   weighting.js           saisons, minutes par match, paliers
   absents.js             qui est absent (terminé / en cours), résumé sans score
   reasons.js             raisons d'absence en français
-scripts/apercu.js        aperçu des absents dans le terminal
+  card.js                modèle de carte affichable (liste blanche anti-spoiler)
+scripts/apercu.js        aperçu des cartes dans le terminal
 spike/                   page de capture jetable (supprimée à l'étape 7)
 tests/                   tests node:test + fixtures
 docs/superpowers/        design (specs/) et plan d'implémentation (plans/)
