@@ -48,6 +48,23 @@ export function dayIndexFor(days, date) {
   return days.findIndex((d) => d.date >= date);
 }
 
+/** Jour par défaut et dernier jour atteignable (les matchs de ce soir) ; -1 si vide. */
+export function navBounds(days, now) {
+  const start = defaultDayIndex(days, now);
+  return { start, max: start === -1 ? -1 : Math.min(start + 1, days.length - 1) };
+}
+
+/**
+ * Jour à afficher après un rafraîchissement : le nouveau jour par défaut si l'utilisateur
+ * n'avait pas quitté l'ancien (cas du panneau resté ouvert la nuit), sinon son jour, borné.
+ */
+export function dayAfterRefresh(days, now, prevDate, followDefault) {
+  const { start, max } = navBounds(days, now);
+  if (start === -1 || followDefault) return start;
+  const i = dayIndexFor(days, prevDate);
+  return i === -1 || i > max ? max : i;
+}
+
 const dayFmt = new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
 
 /** "2026-12-26" -> "Matchs du sam. 26 déc." */

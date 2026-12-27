@@ -5,6 +5,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 ## [Non publié]
 
 ### Ajouté
+- **Rafraîchissement horaire** du panneau (et au retour après plus d'une heure) : le panneau resté sur le jour par défaut passe au nouveau jour le matin, un jour choisi est conservé, les cartes dépliées restent ouvertes, sans « Chargement… » (`navBounds`, `dayAfterRefresh`). `rafraichir()` en mode démo.
 - **Cartes repliables** (`<details>`), pliées par défaut : résumé « X cadres et X rotations manquants » (ou « Aucun absent majeur » / « Absents indisponibles »), le lien vers le match reste accessible plié.
 - **Calendrier** : bouton 📅 à gauche des flèches, sélecteur de date natif borné aux jours disponibles ; une date sans match mène au prochain jour avec des matchs (`dayIndexFor`).
 - **Alignement sur nba.com** : ouvert depuis `nba.com/games?date=…`, le panneau affiche cette date ; il suit aussi les changements de date faits sur nba.com dans l'onglet actif (`dateFromGamesUrl`).

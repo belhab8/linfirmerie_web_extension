@@ -58,6 +58,7 @@ function countLine(card) {
  */
 export function renderCard(doc, card) {
   const root = el(doc, 'details', `card state-${card.state}`);
+  root.setAttribute('data-game-id', card.gameId);
   const sum = el(doc, 'summary', 'card-sum');
   root.append(sum);
 

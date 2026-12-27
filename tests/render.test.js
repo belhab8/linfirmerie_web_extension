@@ -179,3 +179,7 @@ test('résumé: aucun absent majeur, indisponibles, ou rien pour un match à ven
   assert.equal(summaryOf(renderCard(doc, emptyCard({ absentsAvailable: false }))).byClass('count')[0].textContent, 'Absents indisponibles');
   assert.equal(summaryOf(renderCard(doc, emptyCard({ state: 'upcoming', absentsAvailable: false }))).byClass('count').length, 0);
 });
+
+test('la carte porte son gameId (pour rester dépliée après un rafraîchissement)', () => {
+  assert.equal(renderCard(doc, emptyCard({})).attrs['data-game-id'], '1');
+});
