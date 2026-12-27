@@ -1,0 +1,36 @@
+# AGENTS.md — règles pour les agents IA et les contributeurs
+
+Extension Chrome « Absents du soir — basket US ». Voir `README.md` pour le fonctionnement et les tests.
+Le design (`docs/superpowers/specs/`) fait autorité. Le plan (`docs/superpowers/plans/`) en découle.
+
+## Règles non négociables
+
+1. **Zéro spoiler.** Seul le modèle `Card` (liste blanche de champs) atteint l'affichage. Ne jamais afficher, ni stocker dans le cache, un score, un quart-temps, un chrono, une prolongation, des leaders ou un bilan victoires-défaites. Tout nouveau champ affiché doit passer par la liste blanche et son test.
+2. **Rendu DOM sûr** : `textContent` / `createElement` uniquement, jamais `innerHTML` avec des données.
+3. **Modules purs** : `src/logic/` n'utilise jamais `chrome.*`, pour rester testable sous Node. Les accès `chrome.*` et réseau sont dans `src/data/` et `popup/`.
+4. **Aucune dépendance** : pas de npm, pas de bundler. JS natif en modules ES, Manifest V3.
+5. **Interface en français.** Identifiants de code en anglais.
+6. **Fuseau du navigateur**, jamais Paris en dur (la communauté inclut le Québec).
+7. **Pas de logo NBA**, pas de « NBA » en tête du nom.
+
+## Règles métier
+
+- Paliers (fixés par l'utilisateur) : cadre si MPG > 25, rotation si 10 ≤ MPG ≤ 25 ou aucune minute sur 2 saisons, masqué si MPG < 10. Constantes dans `src/logic/weighting.js`.
+- Saison de référence : la courante si le joueur a ≥ 10 matchs joués, sinon la précédente, sinon la courante si > 0 match.
+- Absents :
+  - match terminé : `played === "0"` ;
+  - match en cours ou à venir : `status === "INACTIVE"` ou `notPlayingReason` renseignée (un remplaçant pas encore entré a aussi `played === "0"`).
+- Un joueur `ACTIVE` qui n'a pas joué un match terminé n'a pas de `notPlayingReason` : on l'affiche « Choix de l'entraîneur ».
+
+## Tests
+
+- `npm test` lance `node --test "tests/**/*.test.js"` (Node ≥ 22). `node --test tests/` ne fonctionne pas.
+- TDD : écrire le test, le voir échouer, puis coder.
+- Les fixtures `tests/fixtures/` sont de vraies réponses NBA capturées **depuis l'extension**. Depuis un terminal, les sources renvoient 403 ou ne répondent pas, donc inutile d'essayer `curl`. Les tests dépendent de valeurs précises de ces fichiers.
+
+## Façon de travailler avec l'utilisateur
+
+- Le plan s'exécute **étape par étape**. Après chaque étape : un commit, puis une **rétro en français** (ce qui a été fait, les décisions prises, les résultats des tests), et on **attend la validation** avant l'étape suivante.
+- Les décisions prises en cours de route sont notées dans le journal `.superpowers/sdd/<plan>/progress.md` (ignoré par git) sous la forme `Ruling:`.
+- Branche de travail : `feat/absents-popup`. Messages de commit en français, préfixés `feat:` / `test:` / `chore:` / `docs:`.
+- Tenir `CHANGELOG.md` à jour à chaque étape.

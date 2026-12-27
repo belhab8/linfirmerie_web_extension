@@ -1,0 +1,14 @@
+# Changelog
+
+Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions selon [SemVer](https://semver.org/lang/fr/).
+
+## [Non publié]
+
+### Ajouté
+- **Étape 3 — Pondération** (`src/logic/weighting.js`) : calcul de la saison NBA, lecture des minutes `stats.nba.com`, minutes par match avec repli sur la saison précédente, paliers cadre (> 25 min), rotation (10–25 min, ou aucune minute sur 2 saisons) et masqué (< 10 min).
+- **Étape 2 — Calendrier** (`src/logic/schedule.js`) : lecture du calendrier NBA (sans les scores), détection des matchs reportés, journée par défaut (dernière journée commencée), libellé « Matchs du sam. 26 déc. », heures dans le fuseau du navigateur.
+- **Étape 1 — Squelette** : manifest MV3 « Absents du soir — basket US », règle `declarativeNetRequest` pour les en-têtes Referer/Origin vers `cdn.nba.com` et `stats.nba.com`, page de capture `spike/` (temporaire), fixtures NBA réelles et fixture « match en cours » construite à la main.
+- Documentation : design, plan d'implémentation, `README.md`, `AGENTS.md`, ce changelog.
+
+### Vérifié
+- Les sources NBA répondent depuis l'extension (200 en 0,3 à 1,1 s). L'approche « tout dans l'extension » est confirmée.
