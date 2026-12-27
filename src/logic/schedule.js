@@ -1,0 +1,57 @@
+// Calendrier NBA : parsing, choix du jour par défaut, libellés.
+// Module pur (aucun appel chrome.*), testé sous Node.
+
+/** @typedef {{tricode: string, name: string}} Team */
+/** @typedef {{gameId: string, status: 1|2|3, postponed: boolean, startUtc: string, away: Team, home: Team}} ScheduleGame */
+/** @typedef {{date: string, games: ScheduleGame[]}} GameDay  date = "YYYY-MM-DD" (date US) */
+
+const toTeam = (t) => ({ tricode: t.teamTricode, name: `${t.teamCity} ${t.teamName}` });
+
+/** "MM/DD/YYYY 00:00:00" -> "YYYY-MM-DD" */
+function isoDate(gameDate) {
+  const [mm, dd, yyyy] = gameDate.slice(0, 10).split('/');
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+/** @returns {GameDay[]} */
+export function parseSchedule(json) {
+  return json.leagueSchedule.gameDates
+    .filter((d) => d.games.length > 0)
+    .map((d) => ({
+      date: isoDate(d.gameDate),
+      games: d.games.map((g) => ({
+        gameId: g.gameId,
+        status: g.gameStatus,
+        postponed: /PPD|postponed/i.test(g.gameStatusText ?? ''),
+        startUtc: g.gameDateTimeUTC,
+        away: toTeam(g.awayTeam),
+        home: toTeam(g.homeTeam),
+      })),
+    }))
+    .sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/** Index du dernier jour dont le premier match a commencé ; 0 si aucun ; -1 si vide. */
+export function defaultDayIndex(days, now) {
+  if (days.length === 0) return -1;
+  const t = now.getTime();
+  let idx = 0;
+  days.forEach((d, i) => {
+    const first = Math.min(...d.games.map((g) => Date.parse(g.startUtc)));
+    if (first <= t) idx = i;
+  });
+  return idx;
+}
+
+const dayFmt = new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+/** "2026-12-26" -> "Matchs du sam. 26 déc." */
+export function dayLabel(date) {
+  return `Matchs du ${dayFmt.format(new Date(`${date}T12:00:00Z`))}`;
+}
+
+/** Heure de début "HH:MM" dans le fuseau donné. */
+export function startTimeLabel(startUtc, timeZone) {
+  return new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone })
+    .format(new Date(startUtc));
+}
