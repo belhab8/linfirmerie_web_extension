@@ -12,7 +12,7 @@ Extension Chrome pour la communauté NBA francophone. Elle liste les matchs de l
 
 - **Un panneau latéral** s'ouvre au clic sur l'icône et reste ouvert pendant que tu navigues.
 - **Les matchs de la nuit passée** s'affichent par défaut. Les flèches ◀ ▶ et le calendrier 📅 permettent de changer de jour, jusqu'aux matchs du soir.
-- **Une carte par match**, repliée, résume l'absence : « 2 cadres et 1 rotation manquants ». Un clic la déplie : les absents de chaque équipe, avec la raison (blessure et détail, maladie, suspension, G League, choix de l'entraîneur…).
+- **Une carte par match**, repliée, résume l'absence : « 2 cadres et 1 rotation manquants ». Un clic la déplie : les absents de chaque équipe, avec la raison (blessure et détail, maladie, raison personnelle, suspension, G League, repos, choix de l'entraîneur).
 - **📺 Regarder le match** ouvre la page du match sur nba.com, dans l'onglet courant.
 - **Synchro avec nba.com/games** : le panneau suit la date de l'onglet nba.com/games, et l'onglet suit le panneau.
 - **Mise à jour toute seule** toutes les heures : ouvert le soir, le panneau affiche le matin les matchs de la nuit.

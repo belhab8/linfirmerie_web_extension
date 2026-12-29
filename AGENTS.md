@@ -23,7 +23,8 @@ Les documents de conception (`docs/superpowers/`, `docs/references/`) sont locau
 - Absents :
   - match terminé : `played === "0"` ;
   - match en cours ou à venir : `status === "INACTIVE"` ou `notPlayingReason` renseignée (un remplaçant pas encore entré a aussi `played === "0"`).
-- Un joueur `ACTIVE` qui n'a pas joué un match terminé n'a pas de `notPlayingReason` : on l'affiche « Choix de l'entraîneur ».
+- Sans `notPlayingReason`, la raison est déduite de `notPlayingDescription` (maladie, raison personnelle, suspension, G League, repos, choix de l'entraîneur ; **blessure par défaut**, ex. « Left Wrist Contusion »). Sans code ni description, un joueur `ACTIVE` qui n'a pas joué un match terminé est « Choix de l'entraîneur ».
+- Les matchs terminés sont en cache à vie : quand l'extraction des absents change, monter `BOX_VERSION` dans `src/data/sources.js`.
 
 ## Tests
 

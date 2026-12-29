@@ -193,3 +193,13 @@ test('getMinutesIndex: saison précédente pas figée à vie (rechargée après 
 });
 
 function parseMinutesRowsFixture(f) { return parseMinutesRows(load(f)); }
+
+test('getBoxInfo: entrée de cache d\'une ancienne version de l\'extraction => rechargée une fois', async () => {
+  const d = deps({ [boxscoreUrl(ID)]: finalFixture });
+  d.area.data[`box:${ID}`] = { status: 3, absents: [] }; // enregistrée avant la correction des raisons
+  const info = await getBoxInfo(d, ID);
+  assert.equal(info.absents.length, 15);
+  assert.equal(d.calls(), 1);
+  await getBoxInfo(d, ID);
+  assert.equal(d.calls(), 1, 'la nouvelle entrée est réutilisée');
+});

@@ -4,6 +4,15 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ## [Non publié]
 
+## [1.0.1] — 2026-12-29
+
+### Corrigé
+- Un joueur blessé sans code d'absence NBA mais avec une description (ex. « Left Wrist Contusion ») était affiché « Choix de l'entraîneur ». La raison est maintenant déduite de la description : blessure par défaut, ou maladie, raison personnelle, suspension, G League, repos, choix de l'entraîneur.
+- Les matchs terminés déjà en cache sont rechargés une fois pour profiter de la correction.
+
+### Ajouté
+- Raison « Repos ».
+
 ## [1.0.0] — 2026-12-27
 
 Première version.

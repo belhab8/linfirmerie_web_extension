@@ -64,3 +64,35 @@ test('translateReason', () => {
   assert.equal(translateReason(null), 'Absent');
   assert.equal(translateReason('WHATEVER_NEW'), 'Absent');
 });
+
+/** Match terminé minimal avec un seul joueur. */
+const oneFinal = (player) => ({
+  gameStatus: 3,
+  awayTeam: { teamTricode: 'MIN', players: [{ personId: 1, nameI: 'T. Shannon Jr.', played: '0', status: 'ACTIVE', ...player }] },
+  homeTeam: { teamTricode: 'BOS', players: [] },
+});
+
+test('final: ACTIVE sans code mais avec une description de blessure => blessure, pas choix de l\'entraîneur', () => {
+  const [a] = extractAbsents(oneFinal({ notPlayingDescription: 'Left Wrist Contusion' }));
+  assert.equal(translateReason(a.reasonCode), 'Blessure');
+  assert.equal(a.detail, 'Left Wrist Contusion');
+});
+
+test('sans code : raison déduite de la description', () => {
+  const reasonOf = (desc, status = 'ACTIVE') =>
+    translateReason(extractAbsents(oneFinal({ status, notPlayingDescription: desc }))[0].reasonCode);
+  assert.equal(reasonOf('Illness'), 'Maladie');
+  assert.equal(reasonOf('Left Pinkie Avulsion; Drill Injury'), 'Blessure'); // « ill » dans un mot ≠ maladie
+  assert.equal(reasonOf('Personal Reasons'), 'Raison personnelle');
+  assert.equal(reasonOf('Suspension - League'), 'Suspension');
+  assert.equal(reasonOf('G League - Two-Way'), 'En G League');
+  assert.equal(reasonOf('Rest'), 'Repos');
+  assert.equal(reasonOf("Coach's Decision"), "Choix de l'entraîneur");
+  assert.equal(reasonOf('Right Ankle Sprain', 'INACTIVE'), 'Blessure');
+  assert.equal(reasonOf('Restricted Minutes; Left Knee'), 'Blessure'); // « Rest » seulement en mot entier
+});
+
+test('un code NBA existant reste prioritaire sur la description', () => {
+  const [a] = extractAbsents(oneFinal({ status: 'INACTIVE', notPlayingReason: 'INACTIVE_GLEAGUE_TWOWAY', notPlayingDescription: 'Left Wrist Contusion' }));
+  assert.equal(a.reasonCode, 'INACTIVE_GLEAGUE_TWOWAY');
+});
