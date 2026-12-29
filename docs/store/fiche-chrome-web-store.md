@@ -16,7 +16,7 @@ Textes prêts à coller dans le tableau de bord développeur du Chrome Web Store
 > Tu regardes les matchs NBA en replay le matin ? L'Infirmerie te montre, pour chaque match de la nuit, les joueurs qui étaient absents, sans jamais te dévoiler le score.
 >
 > • Les absents de chaque match, groupés par équipe : ★ les cadres (plus de 27 minutes par match), puis la rotation (15 à 27 minutes). Les autres sont repliés dans « voir tous les absents ».
-> • La raison de l'absence : blessure (avec le détail), maladie, raison personnelle, suspension, G League, choix de l'entraîneur.
+> • La raison de l'absence : blessure (avec le détail), maladie, raison personnelle, suspension, G League, repos, choix de l'entraîneur.
 > • Zéro spoiler : ni score, ni quart-temps, ni chrono, ni statistiques du match. Seulement les équipes, l'heure et les absents.
 > • Cartes repliées par défaut : « 2 cadres et 1 rotation manquants » en un coup d'œil.
 > • Panneau latéral qui reste ouvert pendant que tu navigues, se rafraîchit tout seul toutes les heures, et suit la date de la page nba.com/games.
@@ -64,7 +64,7 @@ https://github.com/belhab8/linfirmerie_web_extension/blob/main/docs/store/confid
 
 ## Publication
 
-1. `npm test`, puis `npm run paquet` → `dist/linfirmerie-1.0.0.zip`.
+1. `npm test`, puis `npm run paquet` → `dist/linfirmerie-<version>.zip` (version du manifest).
 2. Tableau de bord développeur → Nouvel élément → envoyer le zip.
 3. Remplir la fiche, les images et les pratiques de confidentialité ci-dessus.
 4. Visibilité : publique (ou « non répertoriée » pour une bêta avec la communauté).

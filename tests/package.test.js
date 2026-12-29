@@ -33,10 +33,10 @@ test('zip: archive lisible (en-têtes, répertoire central, contenu)', () => {
   assert.equal(inflateRawSync(buf.subarray(30 + nameLen, 30 + nameLen + size)).toString(), 'bonjour bonjour bonjour');
 });
 
-test('manifest en version 1.0.0, alignée sur package.json', () => {
+test('manifest en version 1.0.1, alignée sur package.json', () => {
   const manifest = JSON.parse(readFileSync(new URL('manifest.json', root)));
   const pkg = JSON.parse(readFileSync(new URL('package.json', root)));
-  assert.equal(manifest.version, '1.0.0');
+  assert.equal(manifest.version, '1.0.1');
   assert.equal(pkg.version, manifest.version);
   assert.equal(manifest.declarative_net_request, undefined, 'règle d\'en-têtes posée dynamiquement par background.js');
 });
