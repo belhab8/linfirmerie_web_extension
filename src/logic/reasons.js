@@ -9,6 +9,7 @@ const RULES = [
   ['SUSPENSION', 'Suspension'],
   ['GLEAGUE', 'En G League'],
   ['COACH', "Choix de l'entraîneur"],
+  ['REST', 'Repos'],
 ];
 
 export function translateReason(code) {

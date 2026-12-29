@@ -13,7 +13,7 @@ Première version.
 - **Absents pondérés par les minutes par match** :
   - ★ cadres (plus de 27 min) et rotation (15 à 27 min), groupés par équipe, l'équipe à l'extérieur d'abord ;
   - les autres, et les joueurs sans moyenne fiable (moins de 10 matchs sur la saison en cours et la précédente), dans « voir tous les absents ».
-- **Raisons en français** : blessure (avec le détail), maladie, raison personnelle, suspension, G League, choix de l'entraîneur.
+- **Raisons en français** : blessure (avec le détail), maladie, raison personnelle, suspension, G League, repos, choix de l'entraîneur. Quand la NBA ne donne pas de code, la raison est déduite de la description (un joueur avec « Left Wrist Contusion » n'est plus classé « Choix de l'entraîneur »).
 - **Cartes repliées par défaut**, avec « X cadres et X rotations manquants », un badge « En cours » / « À venir » / « Reporté » ou l'heure dans le fuseau du navigateur.
 - **Regarder le match** : lien vers la page du match sur nba.com.
 - **Navigation** : jour par défaut = la nuit passée, flèches ◀ ▶ et calendrier jusqu'aux matchs du soir. Une date sans match mène au prochain jour avec des matchs.

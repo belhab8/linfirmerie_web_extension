@@ -11,6 +11,9 @@ const HOUR = 3600 * 1000;
 const SCHEDULE_TTL = 6 * HOUR;
 const MINUTES_TTL = 7 * 24 * HOUR;
 const BOX_ERROR_TTL = 10 * 60 * 1000;
+// À monter quand l'extraction des absents change : les matchs terminés, gardés à vie,
+// sont alors rechargés une fois au lieu de garder l'ancienne interprétation.
+const BOX_VERSION = 2;
 // Saison précédente : la clé était rafraîchie chaque semaine quand c'était la courante ;
 // on la recharge encore tous les 30 jours pour ne pas figer un instantané de mi-saison.
 const PREVIOUS_MINUTES_TTL = 30 * 24 * HOUR;
@@ -65,7 +68,7 @@ export async function getBoxInfo({ area, fetchJson: get, now }, gameId) {
   const key = `box:${gameId}`;
   const errKey = `boxerr:${gameId}`;
   const hit = (await area.get(key))[key];
-  if (hit) return hit;
+  if (hit?.v === BOX_VERSION) return hit.info;
   const failed = (await area.get(errKey))[errKey];
   if (failed && now.getTime() - failed.at < BOX_ERROR_TTL) throw new HttpError(failed.status, boxscoreUrl(gameId));
   let info;
@@ -75,7 +78,7 @@ export async function getBoxInfo({ area, fetchJson: get, now }, gameId) {
     await area.set({ [errKey]: { at: now.getTime(), status: err.status ?? 0 } });
     throw err;
   }
-  if (info.status === 3) await area.set({ [key]: info });
+  if (info.status === 3) await area.set({ [key]: { v: BOX_VERSION, info } });
   return info;
 }
 
